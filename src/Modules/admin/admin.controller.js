@@ -4,7 +4,7 @@ import {
     confirmEmail,createDoctorAccount,BookingReview,findAppointmentDoctor,
     findAppointmentpatient,getAllAppointmentInday,uploadCoverPictureCloud,
     SearchForADoctorOrPatient,deleteCoverPictureCloud,uploadProfilePictureCloud,
-    deleteProfilePictureCloud
+    deleteProfilePictureCloud,getAdminProfile
 }from './services/admin.service.js'
 
 import { errorHandler } from "../../Middleware/error-handeller.middleware.js";
@@ -14,12 +14,17 @@ import { allowExtentionns } from "../../constants/constants.js";
 
 
 
-
+admin.get('/profile',
+    errorHandler(authenticationMiddleware()),
+    errorHandler(authorizationMiddleware('admin')),
+    errorHandler(getAdminProfile)
+)
 
 admin.post('/admin-create-doctor-account',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('admin')),
-    errorHandler(createDoctorAccount))
+    errorHandler(createDoctorAccount)
+)
 
 admin.put('/Booking-Review/:appointmentId',
     errorHandler(authenticationMiddleware()),

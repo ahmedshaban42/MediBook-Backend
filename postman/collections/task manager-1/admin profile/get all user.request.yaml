@@ -1,0 +1,39 @@
+$kind: http-request
+url: http://localhost:3000/api/admin/get-all-user
+method: GET
+headers:
+  accesstoken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YWNlMTVjYjJmZmZkOTUxZjhlZjJhNGMiLCJyb2xlIjoiYWRtaW4iLCJ0b2tlblZlcnNpb24iOjIsImlhdCI6MTc5MjI0NjkwNywiZXhwIjoxNzkyMzMzMzA3LCJqdGkiOiI2MTQ5YTkzNS1iYTI1LTRjNGYtYjFkZi0zYTRjNjg1ZGIxNzcifQ.dt381RDlUDOEkY43lhx6vnjRWT6J12IdlhfxK_zEn4w
+queryParams:
+  - key: isActive
+    value: "true"
+    disabled: true
+    description: ""
+  - key: search
+    value: ahme
+    disabled: true
+    description: ""
+  - key: role
+    value: admin
+    disabled: true
+    description: ""
+  - key: page
+    value: null
+    disabled: true
+    description: ""
+  - key: limit
+    value: null
+    disabled: true
+    description: ""
+  - key: sortBy
+    value: null
+    disabled: true
+    description: ""
+  - key: createdAt
+    value: null
+    disabled: true
+    description: ""
+  - key: order
+    value: null
+    disabled: true
+    description: ""
+order: 1000

@@ -1,0 +1,11 @@
+$kind: http-request
+url: http://localhost:3000/api/taskShere/respondToInvitation/:invitationid
+method: PATCH
+headers:
+  accesstoken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YWQxNWJkZjYwNTVhMzM2YmUwYmU2ZjciLCJyb2xlIjoidXNlciIsInRva2VuVmVyc2lvbiI6MTksImlhdCI6MTc5Mjk1NDcyOCwiZXhwIjoxNzkzMDQxMTI4LCJqdGkiOiI2MzNiYWI4YS0zYzczLTRmOWQtYjAyNS1lZDcyMmNhZjhiOTcifQ._Ibi7Csc8my4TyxljmKjG62MNX-DNnP6YbENU2PFRKI
+pathVariables:
+  invitationid: 6ada1295d0c559711b9d1552
+body:
+  type: json
+  content: "{\r\n    \"action\":\"accept\"\r\n}"
+order: 3000

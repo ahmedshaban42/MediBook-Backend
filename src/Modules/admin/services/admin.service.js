@@ -11,6 +11,44 @@ import { Sequelize } from 'sequelize'
 import { compareSync } from "bcrypt"
 import { cloudinary } from '../../../config/cloudinary.config.js'
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+export const getAdminProfile=async(req,res)=>{
+    const {id}=req.loggedinuser
+
+    const admin=await adminModel.findByPk(id,{
+        attributes:{exclude:['password']}
+    })
+    if(!admin){
+        return res.status(404).json({message:'can not find admin'})
+    }
+
+    res.status(200).json({message:'admin:',admin})
+}
+
+
+
+
+
+
+
+
+
+
+
+
 export const createDoctorAccount=async(req,res)=>{
     const{doctorName,email,password,phone,specialization,experienceYears,DOB,gender}=req.body
 
@@ -176,7 +214,7 @@ export const getAllAppointmentInday=async(req,res)=>{
     if (!appointmentDate.isValid) {
         return res.status(400).json({ message: "Invalid date format. Use yyyy-MM-dd." });
     }
-
+    
     const startOfDay = appointmentDate.startOf('day').toJSDate();
     const endOfDay = appointmentDate.endOf('day').toJSDate(); 
 
@@ -201,7 +239,9 @@ export const getAllAppointmentInday=async(req,res)=>{
             ],
             attributes:['id','appointmentStatus','dateTime']
         });
-
+    if(allAppointments.length===0){
+        return res.status(400).json({ message: "in this date no appointment" });
+    }
     res.status(200).json({message:'Appointment is',allAppointments})
 }
 

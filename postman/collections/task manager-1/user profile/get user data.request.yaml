@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:3000/api/profile/User/me
+method: GET
+headers:
+  accesstoken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YWNlMTVjYjJmZmZkOTUxZjhlZjJhNGMiLCJyb2xlIjoidXNlciIsInRva2VuVmVyc2lvbiI6NCwiaWF0IjoxNzkyNjAzNzUzLCJleHAiOjE3OTI2OTAxNTMsImp0aSI6Ijg3OGEzOTFlLTAzZDQtNDIxMC04MWViLTQ5NzYwYWZjZTYzYiJ9.VKXOMc1bxhcE3pwF-JkfaDiWpbmEAen2MSSCJafxCmk
+order: 1000

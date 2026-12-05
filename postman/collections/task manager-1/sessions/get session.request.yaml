@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:3000/api/sessions/get
+method: GET
+headers:
+  accesstoken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YWNlMTVjYjJmZmZkOTUxZjhlZjJhNGMiLCJyb2xlIjoidXNlciIsInRva2VuVmVyc2lvbiI6MSwiaWF0IjoxNzkyMDIyOTcyLCJleHAiOjE3OTIxMDkzNzIsImp0aSI6IjRlOWE2MmEzLWY4OWEtNDIzMC1iZWI3LWYxNjhjMTNiNTY0OSJ9.zAgM3E5rEuN5Eq4iDEDMXjLWFfNQBznZtHWqic76Fcc
+order: 1000

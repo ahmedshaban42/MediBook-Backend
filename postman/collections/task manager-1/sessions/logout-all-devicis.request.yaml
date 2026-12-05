@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:3000/api/sessions/logout-all-devicis
+method: DELETE
+headers:
+  accesstoken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YWNlMTVjYjJmZmZkOTUxZjhlZjJhNGMiLCJyb2xlIjoidXNlciIsInRva2VuVmVyc2lvbiI6MSwiaWF0IjoxNzkyMDIzMDU2LCJleHAiOjE3OTIxMDk0NTYsImp0aSI6IjYyOWJhY2VlLTg4MTgtNDUxMy1iOGNlLWRhYWI4NjA3OGM5MiJ9.IEfSUXk6Ou4eo6H1X5e0pTHDXAqvBoKo0g8U7Ya5wLw
+order: 3000

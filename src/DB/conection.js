@@ -1,5 +1,5 @@
 import { Sequelize } from "sequelize";
-export const sequelizeconfig=new Sequelize('hospital','root','',{
+export const sequelizeconfig=new Sequelize('hospital1','root','',{
     host:'localhost',
     dialect:'mysql',
     // logging:(mes)=>console.log('query is',mes)

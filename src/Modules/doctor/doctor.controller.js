@@ -3,7 +3,7 @@ const doctor=Router()
 
 import {
     getAllDoctors,updateprofiledata,updatepassword,
-    completeAppointment,getAllAppointmentInday}from './services/doctor.service.js'
+    completeAppointment,getAllAppointmentInday,getDoctorProfile}from './services/doctor.service.js'
 
 import { errorHandler } from "../../Middleware/error-handeller.middleware.js";
 
@@ -13,7 +13,11 @@ import doctormodel from "../../DB/models/doctors.model.js";
 
 
 
-
+doctor.get('/profile',
+    errorHandler(authenticationMiddleware()),
+    errorHandler(authorizationMiddleware('doctor')),
+    errorHandler(getDoctorProfile)
+)
 
 doctor.get('/doctors',
     errorHandler(getAllDoctors)
@@ -27,7 +31,7 @@ doctor.put('/update-profile-data',
     errorHandler(updateprofiledata)
 )
 
-doctor.put('/update-password',
+doctor.put('/update-password',     
     errorHandler(authenticationMiddleware(doctormodel)),
     errorHandler(authorizationMiddleware('doctor')),
     errorHandler(updatepassword)

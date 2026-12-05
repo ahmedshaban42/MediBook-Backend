@@ -12,6 +12,19 @@ import appointmentFileModel from '../../../DB/models/appointmentFile.models.js'
 
 
 
+export const getDoctorProfile=async(req,res)=>{
+    const {id}=req.loggedinuser
+
+    const doctor=await doctormodel.findByPk(id,{
+        attributes:{exclude:['password','confirmotp','otpExpiresAt']}
+    })
+    if(!doctor){
+        return res.status(404).json({message:'can not find doctor'})
+    }
+
+    res.status(200).json({message:'doctor:',doctor})
+}
+
 export const getAllDoctors=async(req,res)=>{
     const doctor=await doctormodel.findAll({
         attributes:['id','doctorName','email','specialization','experienceYears','averageRating','profileImage']

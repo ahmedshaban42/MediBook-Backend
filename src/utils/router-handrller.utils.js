@@ -18,7 +18,7 @@ import {rateLimit}from 'express-rate-limit'
 
 const limit=rateLimit({
     windowMs:15*60*1000,
-    limit:100,
+    limit:1000,
     message:'to many request',
     legacyHeaders:false
 })

@@ -1,0 +1,6 @@
+$kind: http-request
+url: http://localhost:3000/api/auth/User/refresh-token
+method: POST
+headers:
+  refreshtoken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YWNlMTVjYjJmZmZkOTUxZjhlZjJhNGMiLCJyb2xlIjoidXNlciIsInRva2VuVmVyc2lvbiI6MywiaWF0IjoxNzkyNjAzNTA5LCJleHAiOjE3OTI3NzYzMDksImp0aSI6IjA1NWU5YTYyLTIyYmYtNDIzNy05OGE5LTJlMzZkNTY0Y2RjOSJ9.zqAYPq03ByHvFc951TA0d_1cLJLvk7sCmvQ0lI2Rfhc
+order: 8000

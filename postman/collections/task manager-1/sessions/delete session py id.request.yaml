@@ -1,0 +1,15 @@
+$kind: http-request
+url: http://localhost:3000/api/sessions/:id
+method: DELETE
+headers:
+  accesstoken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YWNlMTVjYjJmZmZkOTUxZjhlZjJhNGMiLCJyb2xlIjoidXNlciIsImlhdCI6MTc5MTkyNDgyMSwiZXhwIjoxNzkyMDExMjIxLCJqdGkiOiI1OTQ5ZmM4ZS00N2NhLTQ0MzYtYTZkOC05MmQ5Mzg1ZTI1ZDUifQ.Y4wjJrmurEFzZl58x6u3EGCGcZqZn3bZzuu4tq6mFVY
+queryParams:
+  - key: ""
+    value: null
+    disabled: true
+    description: ""
+pathVariables:
+  - key: id
+    value: 6ace9a55c8c078aac0957166
+    description: ""
+order: 2000

@@ -1,0 +1,32 @@
+$kind: http-request
+url: http://localhost:3000/api/admin/get-all-user-task?page=1&limit=10&status=pending
+method: GET
+headers:
+  accesstoken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YWNlMTVjYjJmZmZkOTUxZjhlZjJhNGMiLCJyb2xlIjoiYWRtaW4iLCJ0b2tlblZlcnNpb24iOjIsImlhdCI6MTc5MjUxMjMyNCwiZXhwIjoxNzkyNTk4NzI0LCJqdGkiOiI4Njc0ZjllMi0yMWRmLTRjZjctYTAzMy05OTQ3YWMxZDkxNDkifQ.p4sMxYB95CSfmo3psRJZNktVer5FnP2jE1uhL-8TiNU
+queryParams:
+  - key: priority
+    value: null
+    disabled: true
+    description: ""
+  - key: userid
+    value: 6ace15cb2fffd951f8ef2a4c
+    disabled: true
+    description: ""
+  - key: sortBy
+    value: null
+    disabled: true
+    description: ""
+  - key: order
+    value: null
+    disabled: true
+    description: ""
+  - key: page
+    value: "1"
+    disabled: false
+  - key: limit
+    value: "10"
+    disabled: false
+  - key: status
+    value: pending
+    disabled: false
+order: 5000

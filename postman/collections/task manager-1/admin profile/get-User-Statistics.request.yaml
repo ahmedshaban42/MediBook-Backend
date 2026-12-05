@@ -1,0 +1,8 @@
+$kind: http-request
+url: http://localhost:3000/api/admin/get-User-Statistics/:userid
+method: GET
+headers:
+  accesstoken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YWNlMTVjYjJmZmZkOTUxZjhlZjJhNGMiLCJyb2xlIjoiYWRtaW4iLCJ0b2tlblZlcnNpb24iOjIsImlhdCI6MTc5MjUxMjMyNCwiZXhwIjoxNzkyNTk4NzI0LCJqdGkiOiI4Njc0ZjllMi0yMWRmLTRjZjctYTAzMy05OTQ3YWMxZDkxNDkifQ.p4sMxYB95CSfmo3psRJZNktVer5FnP2jE1uhL-8TiNU
+pathVariables:
+  userid: 6ace15cb2fffd951f8ef2a4c
+order: 6000

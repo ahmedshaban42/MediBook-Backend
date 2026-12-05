@@ -14,6 +14,24 @@ import {createZoomMeeting} from '../../../utils/zoom.js'
 import {AppointmentType}from '../../../constants/constants.js'
 
 
+
+
+export const getPatientProfile=async(req,res)=>{
+    const {id}=req.loggedinuser
+
+    const patient=await patientModel.findByPk(id,{
+        attributes:{exclude:['password','confirmotp','otpExpiresAt','phone']}
+    })
+    if(!patient){
+        return res.status(404).json({message:'can not find patient'})
+    }
+
+    res.status(200).json({message:'patient:',patient})
+}
+
+
+
+
 export const updateprofiledata=async(req,res)=>{
     const {id}=req.loggedinuser
     const {patientName,newemail,phone,DOB,bloodtype}=req.body
@@ -125,8 +143,8 @@ export const AppointmentBooking=async(req,res)=>{
         return res.status(400).json({ message: "invalid datetime use this format dd-MM-yyyy hh-mm AM or PM" });
     }
 
-    if (appointmentTime.year !== 2025) {
-        return res.status(400).json({ message: "Reservations allowed during the year 2025" });
+    if (appointmentTime < DateTime.now()) {
+        return res.status(400).json({ message: "Reservations allowed during the year 20299" });
     }
 
     const hour = appointmentTime.hour;

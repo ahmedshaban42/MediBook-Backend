@@ -2,7 +2,7 @@ import { Router } from "express";
 import {    
     updateprofiledata,updatepassword,getAallDoctors,AppointmentBooking,
     ModifyBookingDate,Cancellation,getAllAppointments,uploadProfilePictureCloud,
-    uploadCoverPictureCloud,deleteProfilePictureCloud,deleteCoverPictureCloud
+    uploadCoverPictureCloud,deleteProfilePictureCloud,deleteCoverPictureCloud,getPatientProfile
 } from "./services/user.service.js";
 
 
@@ -17,6 +17,16 @@ import {
     AppointmentBookingSchema,ModifyBookingDateSchema,CancellationSchema, 
 } from "../../Validators/user-schema.js";
 const user=Router()
+
+
+
+
+user.get('/profile',
+    errorHandler(authenticationMiddleware()),
+    errorHandler(authorizationMiddleware('patient')),
+    errorHandler(getPatientProfile)
+)
+
 
 
 

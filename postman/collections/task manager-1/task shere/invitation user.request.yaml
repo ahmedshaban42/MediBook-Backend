@@ -1,0 +1,19 @@
+$kind: http-request
+url: http://localhost:3000/api/taskShere/invetation/:taskId
+method: POST
+headers:
+  accesstoken: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJfaWQiOiI2YWNlMTVjYjJmZmZkOTUxZjhlZjJhNGMiLCJyb2xlIjoidXNlciIsInRva2VuVmVyc2lvbiI6NCwiaWF0IjoxNzkyNjczMzUxLCJleHAiOjE3OTI3NTk3NTEsImp0aSI6ImJhMjkzMzZiLTYyOWMtNDVhNy1iZDhhLWRiYWMzNWMwYzRhMCJ9.K5mvy7d_5sENE606nfwjKyW4Ko5JzQN2hk9W01IWRiM
+pathVariables:
+  - key: taskId
+    value: 6ad15816af0b585058002562
+    description: ""
+body:
+  type: json
+  content: "{\r
+
+    \    \"email\":\"ahmed530sh@gmail.com\",\r
+
+    \    \"permission\":\"view\"\r
+
+    }"
+order: 1000
