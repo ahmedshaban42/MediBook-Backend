@@ -3,6 +3,7 @@
   "version": "1.0.0",
   "main": "index.js",
   "type": "module",
+  "engines": {"node": "20.x"},
   "scripts": {
     "start:dev": "SET NODE_ENV=dev&&nodemon .",
     "start:prod": "SET NODE_ENV=prod&&nodemon .",
