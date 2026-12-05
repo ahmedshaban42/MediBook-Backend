@@ -1,11 +1,7 @@
+import "./config/env.js";
 import express from 'express'
 import { connection } from './DB/conection.js'
 import cors from "cors"
-
-import path from 'path'
-import { config } from 'dotenv'
-config({path:path.resolve(`src/config/.${process.env.NODE_ENV}.env`)})
-console.log(path.resolve(`src/config/.${process.env.NODE_ENV}.env`))
 
 import routerhandellar from './utils/router-handrller.utils.js'
 import patientModel from './DB/models/patient.model.js'
