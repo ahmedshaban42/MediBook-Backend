@@ -2,7 +2,7 @@ import blacklistmodel from "../../../../DB/models/blacklist.model.js";
 import adminModel from "../../../../DB/models/admin.model.js";
 import { generateToken,verifyToken } from "../../../../utils/token.utils.js";
 import {v4 as uuidv4}from 'uuid'
-import { where } from "sequelize";
+import { compareSync } from "bcrypt";
 
 
 export const signInadmin=async(req,res)=>{
@@ -11,7 +11,7 @@ export const signInadmin=async(req,res)=>{
     if(!admin){
         return res.status(400).json({message:'email or password not valid'})
     }
-    if(password!==admin.password){
+    if(!compareSync(password,admin.password)){
         return res.status(400).json({message:'email or password not valid'})
     }
 
