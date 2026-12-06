@@ -237,7 +237,7 @@ export const ModifyBookingDate=async(req,res)=>{
         return res.status(400).json({ message: "invalid newDateTime use this format dd-MM-yyyy hh-mm AM or PM" });
     }
 
-    if (appointmentTime.year !== 2025) {
+    if (appointmentTime < DateTime.now()) {
         return res.status(400).json({ message: "Reservations allowed during the year 2025" });
     }
 
