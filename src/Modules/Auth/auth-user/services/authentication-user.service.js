@@ -148,7 +148,7 @@ export const forgetpassword=async(req,res)=>{
     const {email}=req.body
     const user =await patientModel.findOne({where:{email:email}})
     if(!user){
-        res.status(400).json({message:'user not found'})
+        res.status(201).json({message:'if this email exists, we sent a code'})
     }
     const otp=Math.floor(100000+Math.random()*900000).toString()
     const otpExpires = new Date(Date.now() + 10 * 60 * 1000);
@@ -161,7 +161,7 @@ export const forgetpassword=async(req,res)=>{
         html:`<h1>${otp}</h1>`,
     })
 
-    res.status(201).json({message:'otp send susseccfuly look in your email'})
+    res.status(201).json({message:'if this email exists, we sent a code'})
 
 }
 
