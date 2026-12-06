@@ -277,7 +277,6 @@ export const ModifyBookingDate=async(req,res)=>{
     });
 
 }
-
 export const Cancellation = async (req, res) => {
   try {
     const { id } = req.loggedinuser;
@@ -292,18 +291,17 @@ export const Cancellation = async (req, res) => {
       return res.status(404).json({ message: 'Patient not found' });
     }
 
-    // نتأكد إن الحجز بتاع المريض ده بالذات (غيّر patientId حسب اسم العمود عندك)
+    
     const appointment = await appointmentModel.findOne({
-      where: { id: appointmentid, patientId: id },
+      where: { id: appointmentid, patient_id: id },
     });
     if (!appointment) {
       return res.status(404).json({ message: 'Appointment not found' });
     }
 
-    // مسح نهائي
+    
     await appointment.destroy();
 
-    // الإيميل بعد نجاح المسح
     emitter.emit('sendEmail', {
       subject: 'Your booking has been cancelled',
       html: `<h1>You have cancelled your appointment with the doctor</h1>`,
