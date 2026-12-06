@@ -98,7 +98,9 @@ export const AppointmentBookingSchema={
 export const ModifyBookingDateSchema={
     body:Joi.object({
 
-        appointmentid:Joi.string()
+        appointmentid:Joi.number()
+        .integer()
+        .positive()
         .required()
         .messages({
             'any.required': 'appointmentid is required',
@@ -130,12 +132,14 @@ export const ModifyBookingDateSchema={
 
 export const CancellationSchema={
     body:Joi.object({
-        appointmentid:Joi.string()
+        appointmentid:Joi.number()
+        .integer()
+        .positive()
         .required()
         .messages({
             'any.required': 'appointmentid is required',
             'number.base': 'appointmentid must be a number'
-        })
+        }),
     })
 }
 
