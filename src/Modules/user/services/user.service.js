@@ -222,9 +222,11 @@ export const ModifyBookingDate=async(req,res)=>{
         return res.status(400).json({message:'can not find patient'})
     }
     
-    const appointment=await appointmentModel.findByPk(appointmentid)
-    if(!appointment){
-        return res.status(400).json({message:'can not find appointment'})
+    const appointment = await appointmentModel.findOne({
+        where: { id: appointmentid, patient_id: id },
+    });
+    if (!appointment) {
+        return res.status(404).json({ message: 'Appointment not found' });
     }
 
     const doctor=await doctormodel.findByPk(appointment.doctor_id)
@@ -238,7 +240,7 @@ export const ModifyBookingDate=async(req,res)=>{
     }
 
     if (appointmentTime < DateTime.now()) {
-        return res.status(400).json({ message: `Reservations allowed during the year ${DateTime.now()} `});
+        return res.status(400).json({ message: `please choose a future date `});
     }
 
     const hour = appointmentTime.hour;
@@ -247,7 +249,6 @@ export const ModifyBookingDate=async(req,res)=>{
     }
 
     const cairoTime = appointmentTime.setZone("Africa/Cairo").toISO();
-    console.log(cairoTime)
 
     const formattedLocalTime = appointmentTime.toFormat("dd-MM-yyyy hh:mm a");
     const formattedCairoTime = DateTime.fromISO(cairoTime).toFormat("dd-MM-yyyy hh:mm a");
@@ -255,11 +256,6 @@ export const ModifyBookingDate=async(req,res)=>{
     
     await appointmentModel.update({dateTime:cairoTime},{where:{id:appointment.id}})
 
-    res.status(200).json({ 
-        message:"done",
-        localTime: formattedLocalTime + ` (${timezone})`,
-        cairoTime: formattedCairoTime + ` (cairo time) `
-    });
 
     emitter.emit('sendEmail', {
         subject: 'Your Booking Details',
@@ -275,7 +271,11 @@ export const ModifyBookingDate=async(req,res)=>{
         `,
         to: patient.email,
     });
-
+    res.status(200).json({ 
+        message:"done",
+        localTime: formattedLocalTime + ` (${timezone})`,
+        cairoTime: formattedCairoTime + ` (cairo time) `
+    });
 }
 export const Cancellation = async (req, res) => {
   try {

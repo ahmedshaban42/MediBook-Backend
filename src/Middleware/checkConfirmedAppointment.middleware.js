@@ -12,6 +12,9 @@ export const checkConfirmedAppointment=()=>{
         if(appointment.appointmentStatus!==appointmentStatus.CONFIRMED){
             return res.status(400).json({ message: 'Appointment is not confirmed by admin' });
         }
+        if(Number(appointment.doctor_id)!==Number(req.loggedinuser.id)){
+            return res.status(403).json({ message: 'this appointment is not yours' });
+        }
         next();
     }
 }

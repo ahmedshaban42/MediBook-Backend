@@ -101,7 +101,7 @@ export const completeAppointment=async(req,res)=>{
         return res.status(404).json({message:'can not find doctor'})
     }
 
-    const appointmentData=await appointmentModel.findOne({where:{id:appointmentId,appointmentStatus:'confirmed'}})
+    const appointmentData=await appointmentModel.findOne({where:{id:appointmentId,doctor_id:doctorid,appointmentStatus:'confirmed'}})
     if(!appointmentData){
         return res.status(404).json({message:'can not find appointment'})
     }
