@@ -238,7 +238,7 @@ export const ModifyBookingDate=async(req,res)=>{
     }
 
     if (appointmentTime < DateTime.now()) {
-        return res.status(400).json({ message: "Reservations allowed during the year 2025" });
+        return res.status(400).json({ message: `Reservations allowed during the year ${DateTime.now()} `});
     }
 
     const hour = appointmentTime.hour;
@@ -278,27 +278,44 @@ export const ModifyBookingDate=async(req,res)=>{
 
 }
 
-export const Cancellation=async(req,res)=>{
-    const {id}=req.loggedinuser
-    const {appointmentid}=req.body
-    const patient=await patientModel.findByPk(id)
-    if(!patient){
-        return res.status(400).json({message:'can not find patient'})
+export const Cancellation = async (req, res) => {
+  try {
+    const { id } = req.loggedinuser;
+    const { appointmentid } = req.body;
+
+    if (!appointmentid) {
+      return res.status(400).json({ message: 'appointmentid is required' });
     }
 
-    const appointment=await appointmentModel.findByPk(appointmentid)
-    if(!appointment){
-        return res.status(400).json({message:'can not find appointment'})
+    const patient = await patientModel.findByPk(id);
+    if (!patient) {
+      return res.status(404).json({ message: 'Patient not found' });
     }
-    emitter.emit('sendEmail',{
-        subject:'Your booking has been cancelled',
-        html:`<h1>You have canceled your appointment with the doctor</h1>`,
-        to:patient.email,
-    })
-    await appointmentModel.destroy({ where: { id: appointmentid } });
-    res.status(200).json({ message:"done"})
-}
 
+    // نتأكد إن الحجز بتاع المريض ده بالذات (غيّر patientId حسب اسم العمود عندك)
+    const appointment = await appointmentModel.findOne({
+      where: { id: appointmentid, patientId: id },
+    });
+    if (!appointment) {
+      return res.status(404).json({ message: 'Appointment not found' });
+    }
+
+    // مسح نهائي
+    await appointment.destroy();
+
+    // الإيميل بعد نجاح المسح
+    emitter.emit('sendEmail', {
+      subject: 'Your booking has been cancelled',
+      html: `<h1>You have cancelled your appointment with the doctor</h1>`,
+      to: patient.email,
+    });
+
+    return res.status(200).json({ message: 'Appointment cancelled successfully' });
+  } catch (error) {
+    console.error(error);
+    return res.status(500).json({ message: 'Internal server error' });
+  }
+};
 export const getAllAppointments=async(req,res)=>{
     const {id}=req.loggedinuser
     const patient=await patientModel.findByPk(id)
