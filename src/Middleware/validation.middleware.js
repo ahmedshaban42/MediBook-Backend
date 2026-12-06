@@ -5,9 +5,11 @@ export const validationMW=(Schema)=>{
         let validationerror=[]
 
         for(const key of Schemakey){
-            const {error}=Schema[key].validate(req[key],{abortEarly:false})
+            const {error , value}=Schema[key].validate(req[key],{abortEarly:false , convert:true})
             if(error){
                 validationerror.push(...error.details.map(err => err.message)); 
+            }else if(key !== 'headers'){
+                req[key]=value
             }
         }
         
