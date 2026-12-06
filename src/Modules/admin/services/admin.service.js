@@ -336,7 +336,7 @@ export const uploadProfilePictureCloud=async(req,res)=>{
 
     const admin=await adminModel.findByPk(adminId)
     if(!admin){
-        return res.status.json({message:'admin not found'})
+        return res.status(404).json({message:'admin not found'})
     }
 
     const updateAdmin=await admin.update({
@@ -361,7 +361,7 @@ export const uploadCoverPictureCloud=async(req,res)=>{
 
     const admin=await adminModel.findByPk(adminId)
     if(!admin){
-        res.status.json({message:'admin not found'})
+        return res.status(404).json({message:'admin not found'})
     }
 
     const updateAdmin=await admin.update({
@@ -378,7 +378,7 @@ export const deleteProfilePictureCloud=async(req,res)=>{
     const {id:adminId}=req.loggedinuser
     const Admin=await adminModel.findByPk(adminId)
     if(!Admin){
-        res.status.json({message:'admin not found'})
+        return res.status(404).json({message:'admin not found'})
     }
 
     if(Admin.profileImageUrl===null || Admin.profileImagePublicId===null ){

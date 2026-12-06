@@ -349,7 +349,7 @@ export const uploadProfilePictureCloud=async(req,res)=>{
 
     const patient=await patientModel.findByPk(patientid)
     if(!patient){
-        return res.status.json({message:'patient not found'})
+        return res.status(404).json({message:'patient not found'})
     }
     await patient.update({
         profileImageUrl:secure_url,
@@ -375,7 +375,7 @@ export const uploadCoverPictureCloud=async(req,res)=>{
 
     const patient=await patientModel.findByPk(patientid)
     if(!patient){
-        res.status.json({message:'patient not found'})
+        return res.status(404).json({message:'patient not found'})
     }
     await patient.update({
         coverImageUrl:secure_url,
