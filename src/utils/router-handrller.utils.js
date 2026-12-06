@@ -16,25 +16,33 @@ import appointmentFileController from '../Modules/appointmentFile/appointmentFil
 
 import {rateLimit}from 'express-rate-limit'
 
+
+const authlimit=rateLimit({
+    windowMs:15*60*1000,
+    limit:30,
+    standardHeaders:true,
+    legacyHeaders:false,
+    message:{message:'too many attempts, try agen later'},
+})
 const limit=rateLimit({
     windowMs:15*60*1000,
-    limit:1000,
-    message:'to many request',
-    legacyHeaders:false
+    limit:10000,
+    standardHeaders:true,
+    legacyHeaders:false,
+    message:{message:'too many attempts, try agen later'},
 })
-
 const routerhandellar=(app)=>{
     app.use(limit)
 
-    app.use('/auth-admin',authadmincontroller)
+    app.use('/auth-admin',authlimit,authadmincontroller)
     app.use('/admin',admincontroller)
 
 
-    app.use('/auth-doctor',authDoctorcontroller)
+    app.use('/auth-doctor',authlimit,authDoctorcontroller)
     app.use('/doctor',doctorcontroller)
 
 
-    app.use('/auth-user',authUsercontroller)
+    app.use('/auth-user',authlimit,authUsercontroller)
     app.use('/user',usercontroller)
 
     app.use('/MedicalHistory',MedicalHistoryController)

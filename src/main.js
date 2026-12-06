@@ -28,6 +28,7 @@ const corsOptions={
 
 const bootstrab=()=>{
     const app=express()
+    app.set('trust proxy',1)
     const port=process.env.PORT
 
     connection()

@@ -173,19 +173,21 @@ export const resetpassword=async(req,res)=>{
     }
 
     const user =await patientModel.findOne({where:{email:email}})
-    if(!user){
-        return res.status(400).json({message:'user not found'})
+    if(!user || !user.confirmotp || !user.otpExpiresAt){
+        return res.status(400).json({message:'invalid or expired code'})
     }
-
+    if(new Date() > user.otpExpiresAt){
+        return res.status(400).json({message:'invalid or expired code'})
+    }
     const validOtp = compareSync(otp, user.confirmotp);
     if (!validOtp) {
-        return res.status(400).json({ message: 'Invalid OTP' });
+        return res.status(400).json({ message: 'invalid or expired code' });
     }
     const hashpassword=hashSync(newpassword,+process.env.SALT)
 
     await patientModel.update({password:hashpassword,confirmotp:null,otpExpiresAt:null},{where:{id:user.id}})
 
-    res.status(200).json({message:'Password successfully resetsword '})
+    res.status(200).json({message:'Password successfully reset '})
 }
 
 
