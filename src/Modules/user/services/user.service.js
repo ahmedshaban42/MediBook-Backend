@@ -13,7 +13,7 @@ import MedicalHistoryModel from "../../../DB/models/MedicalHistory.model.js"
 import {createZoomMeeting} from '../../../utils/zoom.js' 
 import {AppointmentType}from '../../../constants/constants.js'
 import fs from 'fs'
-
+import { esc } from "../../../utils/escapeHtml.utils.js"
 
 
 export const getPatientProfile=async(req,res)=>{
@@ -193,9 +193,9 @@ export const AppointmentBooking=async(req,res)=>{
         <p><strong>Appointment ID:</strong> ${booket[0].id}</p>
         <p><strong>Status:</strong> ${booket[0].appointmentStatus}</p>
         <p><strong>Date & Time:</strong> ${formattedCairoTime} (Cairo Time)</p>
-        <p><strong>Patient:</strong> ${patient.patientName}</p>
-        <p><strong>Doctor:</strong> ${doctor.doctorName}</p>
-        <p><strong>Doctor's Specialty:</strong> ${doctor.specialization}</p>
+        <p><strong>Patient:</strong> ${esc(patient.patientName)}</p>
+        <p><strong>Doctor:</strong> ${esc(doctor.doctorName)}</p>
+        <p><strong>Doctor's Specialty:</strong> ${esc(doctor.specialization)}</p>
         ${zoomData ? `<p><strong>Zoom Meeting:</strong> <a href="${zoomData.join_url}">${zoomData.join_url}</a></p>` : ''}
         <p><i>Please keep this email for your records. If you have any questions, feel free to contact us.</i></p>
         `,
@@ -264,9 +264,9 @@ export const ModifyBookingDate=async(req,res)=>{
         <p><strong>Appointment ID:</strong> ${appointment.id}</p>
         <p><strong>Status:</strong> ${appointment.appointmentStatus}</p>
         <p><strong>Date & Time:</strong> ${formattedCairoTime} (Cairo Time)</p>
-        <p><strong>Patient:</strong> ${patient.patientName}</p>
-        <p><strong>Doctor:</strong> ${doctor.doctorName}</p>
-        <p><strong>Doctor's Specialty:</strong> ${doctor.specialization}</p>
+        <p><strong>Patient:</strong> ${esc(patient.patientName)}</p>
+        <p><strong>Doctor:</strong> ${esc(doctor.doctorName)}</p>
+        <p><strong>Doctor's Specialty:</strong> ${esc(doctor.specialization)}</p>
         <p><i>Please keep this email for your records. If you have any questions, feel free to contact us.</i></p>
         `,
         to: patient.email,

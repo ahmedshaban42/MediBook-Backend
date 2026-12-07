@@ -11,7 +11,7 @@ import { Sequelize } from 'sequelize'
 import { compareSync } from "bcrypt"
 import { cloudinary } from '../../../config/cloudinary.config.js'
 import fs from 'fs'
-
+import { esc } from '../../../utils/escapeHtml.utils.js'
 
 
 
@@ -129,10 +129,10 @@ export const BookingReview=async(req,res)=>{
             <p><strong>Appointment ID:</strong> ${appointmentData.id}</p>
             <p><strong>Status:</strong> ${appointmentData.appointmentStatus}</p>
             <p><strong>Date & Time:</strong> ${appointmentData.dateTime} (Cairo Time)</p>
-            <p><strong>Patient:</strong> ${patient.patientName}</p>
-            <p><strong>Doctor:</strong> ${doctor.doctorName}</p>
-            <p><strong>Doctor's Specialty:</strong> ${doctor.specialization}</p>
-            <p><strong>Admin Name:</strong> ${admin.adminName}</p>
+            <p><strong>Patient:</strong> ${esc(patient.patientName)}</p>
+            <p><strong>Doctor:</strong> ${esc(doctor.doctorName)}</p>
+            <p><strong>Doctor's Specialty:</strong> ${esc(doctor.specialization)}</p>
+            <p><strong>Admin Name:</strong> ${esc(admin.adminName)}</p>
             <p><i>Please keep this email for your records. If you have any questions, feel free to contact us.</i></p>
             `,
             to:patient.email,
@@ -144,7 +144,7 @@ export const BookingReview=async(req,res)=>{
             subject:`Your reservation has been ${states}`,
             html: `
                 <h1>We are sorry to ${states} your appointment</h1>
-                <p><strong>Reason:</strong> ${message}</p>
+                <p><strong>Reason:</strong> ${esc(message)}</p>
             `,
             to:patient.email,
         })

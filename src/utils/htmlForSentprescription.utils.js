@@ -1,5 +1,4 @@
-
-
+import { esc } from './escapeHtml.utils.js'
 
 export const generatePrescriptionHTML = (data) => `
   <html>
@@ -66,9 +65,9 @@ export const generatePrescriptionHTML = (data) => `
           <div>
             <h1>Medical Prescription</h1>
             <div class="clinic-info">
-              Dr. ${data.doctorName}<br/>
-              ${data.doctorspecialization}<br/>
-              ${data.doctorphone}
+              Dr. ${esc(data.doctorName)}<br/>
+              ${esc(data.doctorspecialization)}<br/>
+              ${esc(data.doctorphone)}
             </div>
           </div>
           <div>
@@ -78,26 +77,26 @@ export const generatePrescriptionHTML = (data) => `
 
         <div class="section"><span class="label">Date:</span> ${new Date().toLocaleDateString()}</div>
         <div class="section"><span class="label">Appointment ID:</span> ${data.appointmentID}</div>
-        <div class="section"><span class="label">Patient Name:</span> ${data.patientName}</div>
-        <div class="section"><span class="label">Diagnosis:</span> ${data.diagnosis}</div>
+        <div class="section"><span class="label">Patient Name:</span> ${esc(data.patientName)}</div>
+        <div class="section"><span class="label">Diagnosis:</span> ${esc(data.diagnosis)}</div>
 
         <div class="section">
           <span class="label">Medications:</span>
           <ul>
-            ${data.medications.map(med => `<li>${med}</li>`).join("")}
+            ${(data.medications || []).map(med => `<li>${esc(med)}</li>`).join("")}
           </ul>
         </div>
 
         <div class="section">
           <span class="label">requestedTests:</span>
           <ul>
-            ${data.requestedTests.map(req => `<li>${req}</li>`).join("")}
+            ${(data.requestedTests || []).map(req => `<li>${esc(req)}</li>`).join("")}
           </ul>
         </div>
 
-        <div class="section"><span class="label">Notes:</span> ${data.notes}</div>
+        <div class="section"><span class="label">Notes:</span> ${esc(data.notes)}</div>
 
-        <div class="signature">Dr. ${data.doctorName}</div>
+        <div class="signature">Dr. ${esc(data.doctorName)}</div>
 
         <div class="footer">This prescription is computer-generated and does not require a physical signature.</div>
       </div>
