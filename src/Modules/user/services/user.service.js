@@ -155,7 +155,7 @@ export const AppointmentBooking=async(req,res)=>{
     const cairoTime = appointmentTime.setZone("Africa/Cairo").toISO();
 
     const formattedLocalTime = appointmentTime.toFormat("dd-MM-yyyy hh:mm a");
-    const formattedCairoTime = DateTime.fromISO(cairoTime).toFormat("dd-MM-yyyy hh:mm a");
+    const formattedCairoTime = DateTime.fromISO(cairoTime).setZone("Africa/Cairo").toFormat("dd-MM-yyyy hh:mm a");
 
     let zoomData=null
     if(appointmenttype===AppointmentType.VIDEO){
@@ -251,7 +251,7 @@ export const ModifyBookingDate=async(req,res)=>{
     const cairoTime = appointmentTime.setZone("Africa/Cairo").toISO();
 
     const formattedLocalTime = appointmentTime.toFormat("dd-MM-yyyy hh:mm a");
-    const formattedCairoTime = DateTime.fromISO(cairoTime).toFormat("dd-MM-yyyy hh:mm a");
+    const formattedCairoTime = DateTime.fromISO(cairoTime).setZone("Africa/Cairo").toFormat("dd-MM-yyyy hh:mm a");
 
     
     await appointmentModel.update({dateTime:cairoTime},{where:{id:appointment.id}})
