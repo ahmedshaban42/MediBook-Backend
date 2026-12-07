@@ -27,7 +27,7 @@ export const getDoctorProfile=async(req,res)=>{
 
 export const getAllDoctors=async(req,res)=>{
     const doctor=await doctormodel.findAll({
-        attributes:['id','doctorName','email','specialization','experienceYears','averageRating','profileImage']
+        attributes:['id','doctorName','specialization','experienceYears','averageRating','profileImage']
     })
     if(!doctor){
         return res.status(400).json({message:'can not find patient'})
