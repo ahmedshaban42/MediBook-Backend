@@ -370,7 +370,7 @@ export const uploadProfilePictureCloud=async(req,res)=>{
         profileImagePublicId:public_id
     })
 
-    res.json({ message: 'Patient image updated successfully', patient });
+    res.status(200).json({ message: 'Patient image updated successfully', patient:{profileImageUrl:secure_url,coverimageurl:patient.coverImageUrl} });
 }
 
 
@@ -396,7 +396,7 @@ export const uploadCoverPictureCloud=async(req,res)=>{
         coverImagePublicId:public_id
     })
 
-    res.json({ message: 'Patient image updated successfully', patient });
+    res.status(200).json({ message: 'Patient image updated successfully', patient:{profileImageUrl:patient.profileImageUrl,coverimageurl:secure_url} });
 }
 
 export const deleteProfilePictureCloud=async(req,res)=>{

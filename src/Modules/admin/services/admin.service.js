@@ -344,7 +344,7 @@ export const uploadProfilePictureCloud=async(req,res)=>{
         profileImageUrl:secure_url,
         profileImagePublicId:public_id
     })
-    res.json({ message: 'admin image updated successfully', updateAdmin});
+    res.status(200).json({ message: 'admin image updated successfully', updateAdmin: { profileImageUrl: secure_url, coverImageUrl: updateAdmin.coverImageUrl } });
 }
 
 
@@ -370,7 +370,7 @@ export const uploadCoverPictureCloud=async(req,res)=>{
         coverImagePublicId:public_id
     })
 
-    res.json({ message: 'admin image updated successfully', updateAdmin});
+    res.status(200).json({ message: 'admin image updated successfully', updateAdmin: { profileImageUrl: updateAdmin.profileImageUrl, coverImageUrl: secure_url } });
 }
 
 
