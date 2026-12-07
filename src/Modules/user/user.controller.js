@@ -14,8 +14,9 @@ import { MulterCloud } from "../../Middleware/cloudinary.Middleware.js";
 import { allowExtentionns } from "../../constants/constants.js";
 import { 
     updateprofiledataSchema,updatepasswordSchema,
-    AppointmentBookingSchema,ModifyBookingDateSchema,CancellationSchema, 
+    ModifyBookingDateSchema,CancellationSchema, 
 } from "../../Validators/user-schema.js";
+import {bookingSchema}from '../../Validators/more-schema.js'
 const user=Router()
 
 
@@ -53,7 +54,7 @@ user.get('/get-all-doctors',
 user.post('/Appointment-Booking',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('patient')),
-    //errorHandler(validationMW(AppointmentBookingSchema)),
+    errorHandler(validationMW(bookingSchema)),
     errorHandler(CheckBookingDates()),
     errorHandler(AppointmentBooking)
 )

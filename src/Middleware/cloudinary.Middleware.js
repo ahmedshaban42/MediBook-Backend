@@ -15,6 +15,6 @@ export const MulterCloud=(allowExtentionns=[])=>{
     }
 
 
-    const upload=multer({fileFilter,storage})
+    const upload=multer({fileFilter,storage,limits:{fileSize:5*1024*1024 , files:5 , fields:10}})
     return upload
 }

@@ -11,14 +11,15 @@ import {
     getMedicalHistoryforPatientUsingId,getAllMedicalHistoryforPatient,getMedicalHistoryForAdmin,
     updateMedicalHistory
 }from './services/MedicalHistory.service.js'
-import patientModel from "../../DB/models/patient.model.js";
-import adminModel from "../../DB/models/admin.model.js";
 import { checkConfirmedAppointment } from "../../Middleware/checkConfirmedAppointment.middleware.js";
-
+import { validationMW } from "../../Middleware/validation.middleware.js";
+import { medicalHistorySchema, medicalHistoryUpdateSchema, medicalHistoryIdParam } from
+"../../Validators/more-schema.js";
 //doctor
 MedicalHistory.post('/create-medical-history/:appointment_id',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('doctor')),
+    errorHandler(validationMW(medicalHistorySchema)),
     errorHandler(checkConfirmedAppointment()),
     errorHandler(createMedicalHistory)
 )
@@ -26,6 +27,7 @@ MedicalHistory.post('/create-medical-history/:appointment_id',
 MedicalHistory.get('/find-medical-history/:MedicalHistory_id',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('doctor')),
+    errorHandler(validationMW(medicalHistoryIdParam)),
     errorHandler(getMedicalHistoryforDoctorUsingId)
 )
 
@@ -39,6 +41,7 @@ MedicalHistory.get('/find-all-medical-history',
 MedicalHistory.get('/patient-medical-history/:MedicalHistory_id',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('patient')),
+    errorHandler(validationMW(medicalHistoryIdParam)),
     errorHandler(getMedicalHistoryforPatientUsingId)
 )
 
@@ -56,6 +59,7 @@ MedicalHistory.get('/admin-medical-history',
 MedicalHistory.put('/update-medical-history/:MedicalHistoryid',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('doctor')),
+    errorHandler(validationMW(medicalHistoryUpdateSchema)),
     errorHandler(updateMedicalHistory)
 )
 export default MedicalHistory

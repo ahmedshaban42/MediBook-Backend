@@ -12,7 +12,7 @@ import {cloudinary}from '../../../config/cloudinary.config.js'
 import MedicalHistoryModel from "../../../DB/models/MedicalHistory.model.js"
 import {createZoomMeeting} from '../../../utils/zoom.js' 
 import {AppointmentType}from '../../../constants/constants.js'
-
+import fs from 'fs'
 
 
 
@@ -357,15 +357,14 @@ export const uploadProfilePictureCloud=async(req,res)=>{
     if(!file){
         return res.status(400).json({message:'no file uploaded'})
     }
-
-    const {secure_url,public_id}=await cloudinary().uploader.upload(file.path,{
-        folder:`${process.env.CLOUDINARY_FOLDER}/patient/ProfilePicture`
-    })
-
     const patient=await patientModel.findByPk(patientid)
     if(!patient){
         return res.status(404).json({message:'patient not found'})
     }
+    const {secure_url,public_id}=await cloudinary().uploader.upload(file.path,{
+        folder:`${process.env.CLOUDINARY_FOLDER}/patient/ProfilePicture`
+    })
+    await fs.promises.unlink(file.path).catch(()=>{})
     await patient.update({
         profileImageUrl:secure_url,
         profileImagePublicId:public_id
@@ -383,15 +382,15 @@ export const uploadCoverPictureCloud=async(req,res)=>{
     if(!file){
         return res.status(400).json({message:'no file uploaded'})
     }
-
-    const {secure_url,public_id}=await cloudinary().uploader.upload(file.path,{
-        folder:`${process.env.CLOUDINARY_FOLDER}/patient/coverPicture`
-    })
-
     const patient=await patientModel.findByPk(patientid)
     if(!patient){
         return res.status(404).json({message:'patient not found'})
     }
+    const {secure_url,public_id}=await cloudinary().uploader.upload(file.path,{
+        folder:`${process.env.CLOUDINARY_FOLDER}/patient/coverPicture`
+    })
+    await fs.promises.unlink(file.path).catch(()=>{})
+    
     await patient.update({
         coverImageUrl:secure_url,
         coverImagePublicId:public_id

@@ -1,7 +1,7 @@
 import { cloudinary } from "../../../config/cloudinary.config.js";
 import appointmentModel from "../../../DB/models/appointment.model.js";
 import appointmentFileModel from "../../../DB/models/appointmentFile.models.js";
-
+import fs from 'fs'
 
 
 export const uploadAppointmentFiles =async(req,res)=>{
@@ -30,7 +30,7 @@ export const uploadAppointmentFiles =async(req,res)=>{
         const { secure_url, public_id }=await cloudinary().uploader.upload(file.path,{
             folder:`${process.env.CLOUDINARY_FOLDER}/appointmentsFiles/patient${Appointmentid}`
         })
-
+        await fs.promises.unlink(file.path).catch(()=>{})
         const fileRecord=await appointmentFileModel.create({
             appointmentId:appointment.id,
             fileurl:secure_url,
@@ -40,6 +40,6 @@ export const uploadAppointmentFiles =async(req,res)=>{
         })
         uploadfiles.push(fileRecord)
     }
-    res.json({ message: 'Files uploaded successfully'});
+    res.json({ message: 'Files uploaded successfully'},uploadfiles);
 
 }

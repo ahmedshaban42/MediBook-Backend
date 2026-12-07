@@ -11,7 +11,11 @@ import { errorHandler } from "../../Middleware/error-handeller.middleware.js";
 import { authenticationMiddleware,authorizationMiddleware } from "../../Middleware/authentication.middleware.js";
 import { MulterCloud } from "../../Middleware/cloudinary.Middleware.js";
 import { allowExtentionns } from "../../constants/constants.js";
-
+import {validationMW}from '../../Middleware/validation.middleware.js'
+import {
+    createDoctorSchema,bookingReviewSchema,confirmDoctorSchema,
+    dayQuerySchema,emailQuerySchema,searchQuerySchema
+}from '../../Validators/more-schema.js'
 
 
 admin.get('/profile',
@@ -23,12 +27,14 @@ admin.get('/profile',
 admin.post('/admin-create-doctor-account',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('admin')),
+    errorHandler(validationMW(createDoctorSchema)),
     errorHandler(createDoctorAccount)
 )
 
 admin.put('/Booking-Review/:appointmentId',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('admin')),
+    errorHandler(validationMW(bookingReviewSchema)),
     errorHandler(BookingReview)
 )    
 
@@ -36,30 +42,35 @@ admin.put('/Booking-Review/:appointmentId',
 admin.get('/findAppointmentDoctor',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('admin')),
+    errorHandler(validationMW(emailQuerySchema)),
     errorHandler(findAppointmentDoctor)
 )
 
 admin.get('/findAppointmentpatient',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('admin')),
+    errorHandler(validationMW(emailQuerySchema)),
     errorHandler(findAppointmentpatient)
 )
 
 admin.get('/getAllAppointmentInday',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('admin')),
+    errorHandler(validationMW(dayQuerySchema)),
     errorHandler(getAllAppointmentInday)
 )
 
 admin.get('/Search-for-a-doctor-or-patient',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('admin')),
+    errorHandler(validationMW(searchQuerySchema)),
     errorHandler(SearchForADoctorOrPatient)
 )
 
 admin.post('/confirm-doctor-account',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('admin')),
+    errorHandler(validationMW(confirmDoctorSchema)),
     errorHandler(confirmEmail)
 )
 

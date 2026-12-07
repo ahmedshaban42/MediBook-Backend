@@ -9,8 +9,9 @@ import { errorHandler } from "../../Middleware/error-handeller.middleware.js";
 
 import { authenticationMiddleware,authorizationMiddleware } from "../../Middleware/authentication.middleware.js";
 
-import doctormodel from "../../DB/models/doctors.model.js";
 
+import {validationMW}from '../../Middleware/validation.middleware.js'
+import {doctorPasswordSchema,doctorProfileSchema,appointmentIdParam,dayQuerySchema}from '../../Validators/more-schema.js'
 
 
 doctor.get('/profile',
@@ -28,24 +29,28 @@ doctor.get('/doctors',
 doctor.put('/update-profile-data',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('doctor')),
+    errorHandler(validationMW(doctorProfileSchema)),
     errorHandler(updateprofiledata)
 )
 
 doctor.put('/update-password',     
-    errorHandler(authenticationMiddleware(doctormodel)),
+    errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('doctor')),
+    errorHandler(validationMW(doctorPasswordSchema)),
     errorHandler(updatepassword)
 )
 
 doctor.patch('/completed-appointmentStatus/:appointmentId',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('doctor')),
+    errorHandler(validationMW(appointmentIdParam)),
     errorHandler(completeAppointment)
 )
 
 doctor.get('/get-All-Appointment-In-day',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('doctor')),
+    errorHandler(validationMW(dayQuerySchema)),
     errorHandler(getAllAppointmentInday)
 )
 

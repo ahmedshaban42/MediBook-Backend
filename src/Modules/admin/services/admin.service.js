@@ -10,7 +10,7 @@ import { Op } from 'sequelize'
 import { Sequelize } from 'sequelize'
 import { compareSync } from "bcrypt"
 import { cloudinary } from '../../../config/cloudinary.config.js'
-
+import fs from 'fs'
 
 
 
@@ -329,15 +329,16 @@ export const uploadProfilePictureCloud=async(req,res)=>{
     if(!file){
         return res.status(400).json({message:'no file uploaded'})
     }
+    const admin=await adminModel.findByPk(adminId)
+    if(!admin){
+        return res.status(404).json({message:'admin not found'})
+    }
 
     const {secure_url,public_id}=await cloudinary().uploader.upload(file.path,{
         folder:`${process.env.CLOUDINARY_FOLDER}/admin/profilePicture`
     })
 
-    const admin=await adminModel.findByPk(adminId)
-    if(!admin){
-        return res.status(404).json({message:'admin not found'})
-    }
+    await fs.promises.unlink(file.path).catch(()=>{})
 
     const updateAdmin=await admin.update({
         profileImageUrl:secure_url,
@@ -354,15 +355,15 @@ export const uploadCoverPictureCloud=async(req,res)=>{
     if(!file){
         return res.status(400).json({message:'no file uploaded'})
     }
-
-    const {secure_url,public_id}=await cloudinary().uploader.upload(file.path,{
-        folder:`${process.env.CLOUDINARY_FOLDER}/admin/coverPicture`
-    })
-
     const admin=await adminModel.findByPk(adminId)
     if(!admin){
         return res.status(404).json({message:'admin not found'})
     }
+
+    const {secure_url,public_id}=await cloudinary().uploader.upload(file.path,{
+        folder:`${process.env.CLOUDINARY_FOLDER}/admin/coverPicture`
+    })
+    await fs.promises.unlink(file.path).catch(()=>{})
 
     const updateAdmin=await admin.update({
         coverImageUrl:secure_url,

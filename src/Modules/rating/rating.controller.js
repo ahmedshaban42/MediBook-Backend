@@ -7,20 +7,21 @@ import { authenticationMiddleware,authorizationMiddleware } from "../../Middlewa
 
 
 import {addRatind,getDoctorRating,getAllRatings,deleteRating}from './services/rating.service.js'
-import patientModel from "../../DB/models/patient.model.js";
-import adminModel from "../../DB/models/admin.model.js";
+
 import { roles } from "../../constants/constants.js";
-
-
+import {validationMW}from '../../Middleware/validation.middleware.js'
+import {ratingSchema , doctorIdParam , ratingIdParam}from '../../Validators/more-schema.js'
 
 
 rating.post('/add-rating/:doctor_id',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('patient')),
+    errorHandler(validationMW(ratingSchema)),
     errorHandler(addRatind)
 )
 
 rating.get('/get-all-rating-doctor/:doctorid',
+    errorHandler(validationMW(doctorIdParam)),
     errorHandler(getDoctorRating)
 )
 
@@ -33,6 +34,7 @@ rating.get('/get-all-rating',
 rating.delete('/delete-rating/:ratingid',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware(roles.Admin)),
+    errorHandler(validationMW(ratingIdParam)),
     errorHandler(deleteRating)
 )
 export default rating
