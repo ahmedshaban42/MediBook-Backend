@@ -40,6 +40,6 @@ export const uploadAppointmentFiles =async(req,res)=>{
         })
         uploadfiles.push(fileRecord)
     }
-    res.json({ message: 'Files uploaded successfully'},uploadfiles);
+    res.status(200).json({ message: 'Files uploaded successfully'},uploadfiles);
 
 }
