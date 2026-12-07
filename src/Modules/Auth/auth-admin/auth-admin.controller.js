@@ -11,7 +11,7 @@ const authadmin=Router()
 
 
 authadmin.post('/login-admin',
-    //errorHandler(validationMW(signInadminSchema)),
+    errorHandler(validationMW(signInadminSchema)),
     errorHandler(signInadmin)
 )
 
