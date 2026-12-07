@@ -1,66 +1,26 @@
 import Joi from "joi";
 import {bloodtype}from '../constants/constants.js'
 import { DateTime } from "luxon";
-
+import { nameField, emailField, phoneField, strongPassword, pastDate } from './common-validation-schema.js'
 export const updateprofiledataSchema={
     body:Joi.object({
-        patientName:Joi.string()
-        .optional()
-        .messages({
-            
-            "string.base":"username must be a string"
-        }),
-        newemail:Joi.string()
-        .email({tlds:{allow:['com']}})
-        .optional()
-        .messages({
-            
-        }),
-        phone:Joi.string()
-        .optional()
-        .messages({
-
-        }),
-        DOB:Joi.date()
-        .optional().
-        messages({
-            "date.base":"DOB must be a date",
-            "date.strict":"DOB must be a date"
-        }),
-        bloodtype:Joi.string()
-        .optional()
-        .valid(...Object.values(bloodtype))
-        .messages({
-            "any.only": "Invalid blood type, must be one of: " + Object.values(bloodtype).join(', ')
-        })
-
-
-    })
+        patientName:nameField,
+        newemail:emailField,
+        phone:phoneField,
+        DOB:pastDate,
+        bloodtype:Joi.string().valid(...Object.values(bloodtype))
+    }).min(1)
 }
-
 
 export const updatepasswordSchema={
     body:Joi.object({
-        oldpassword:Joi.string()
-        .required()
-        .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*])[A-Za-z\d@$!%*]{8,}$/)
-        .messages({
-            "string.pattern.base":"password must be contain 8 characters at least and contain uppercase and louercace "
-        }),
-        newpassword:Joi.string()
-        .required()
-        .regex(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*])[A-Za-z\d@$!%*]{8,}$/)
-        .messages({
-            "string.pattern.base":"password must be contain 8 characters at least and contain uppercase and louercace "
-        }),
-        confirmpassword:Joi.string()
-        .required()
-        .valid(Joi.ref('newpassword'))
-        .messages({
-            "any.only":"new Password and confirm New Password is not match"
-        }),
+        oldpassword:Joi.string().max(64).required(),
+        newpassword:strongPassword.required(),
+        confirmpassword:Joi.string().required().valid(Joi.ref('newpassword'))
+            .messages({"any.only":"new Password and confirm New Password is not match"}),
     })
 }
+
 
 export const AppointmentBookingSchema={
     body:Joi.object({
