@@ -42,6 +42,5 @@ export const createZoomMeeting=async ({ topic, start_time, duration })=>{
         },
         }
     );
-    console.log(response.data)
     return response.data; // يحتوي على join_url، meeting ID، وغيرها
 }

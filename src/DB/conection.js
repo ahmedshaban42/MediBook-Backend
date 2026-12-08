@@ -19,7 +19,6 @@ export const sequelizeconfig = new Sequelize(
   }
   
 );
-console.log(process.env.DB_HOST, process.env.DB_PORT, process.env.DB_USER);
 export const connection = async () => {
   try {
     await sequelizeconfig.authenticate();

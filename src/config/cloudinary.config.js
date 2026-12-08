@@ -6,6 +6,5 @@ export const cloudinary=()=>{
         api_key:process.env.CLOUDINARY_KEY,
         api_secret:process.env.CLOUDINARY_SECRET
     })
-    console.log(process.env.CLOUDINARY_KEY)
     return cloudinaryv2
 }

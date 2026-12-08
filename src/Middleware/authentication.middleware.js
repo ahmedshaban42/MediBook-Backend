@@ -63,7 +63,6 @@ export const authorizationMiddleware=(allowroles)=>{
         if(!isrloeallowed){
             return res.status(409).json({message:'unauthorized'})
         }
-        console.log('authorizationMiddleware')
         next()
         
     }
