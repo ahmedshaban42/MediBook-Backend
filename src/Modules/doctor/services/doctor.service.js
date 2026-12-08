@@ -121,7 +121,7 @@ export const getAllAppointmentInday=async(req,res)=>{
     const {id:doctorId}=req.loggedinuser
     const {dateTime}=req.query
 
-    const appointmentDate = DateTime.fromFormat(dateTime, "yyyy-MM-dd");
+    const appointmentDate = DateTime.fromFormat(dateTime, "yyyy-MM-dd",{zone:"Africa/Cairo"});
 
     if (!appointmentDate.isValid) {
         return res.status(400).json({ message: "Invalid date format. Use yyyy-MM-dd." });

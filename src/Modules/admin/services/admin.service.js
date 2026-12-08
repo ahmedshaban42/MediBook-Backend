@@ -209,7 +209,7 @@ export const getAllAppointmentInday=async(req,res)=>{
         return res.status(404).json({message:'can not find admin'})
     }
 
-    const appointmentDate = DateTime.fromFormat(dateTime, "yyyy-MM-dd");
+    const appointmentDate = DateTime.fromFormat(dateTime, "yyyy-MM-dd",{zone:"Africa/Cairo"});
 
     if (!appointmentDate.isValid) {
         return res.status(400).json({ message: "Invalid date format. Use yyyy-MM-dd." });
