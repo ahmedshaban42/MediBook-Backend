@@ -38,8 +38,8 @@ export const getAllDoctors=async(req,res)=>{
 export const updatepassword=async(req,res)=>{
     const {id}=req.loggedinuser
     const {oldpassword,newpassword,confirmpassword}=req.body
-    if(newpassword !== confirmpassword){
-        return res.status(400).json({message:'not equel new password and confirm password'})
+    if(newpassword!==confirmpassword){
+        return res.status(400).json({message:'new password and confirm password not match'})
     }
 
     const doctor=await doctormodel.findByPk(id)

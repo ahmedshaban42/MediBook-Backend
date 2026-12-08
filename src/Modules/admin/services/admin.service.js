@@ -121,7 +121,6 @@ export const BookingReview=async(req,res)=>{
     await appointmentData.reload();
 
     if(states==='confirmed'){
-
         emitter.emit("sendEmail",{
             subject:`Your reservation has been ${states}`,
             html: `
