@@ -14,7 +14,7 @@ import {createZoomMeeting} from '../../../utils/zoom.js'
 import {AppointmentType}from '../../../constants/constants.js'
 import fs from 'fs'
 import { esc } from "../../../utils/escapeHtml.utils.js"
-
+import { Op } from "sequelize"
 
 export const getPatientProfile=async(req,res)=>{
     const {id}=req.loggedinuser
@@ -156,7 +156,36 @@ export const AppointmentBooking=async(req,res)=>{
 
     const formattedLocalTime = appointmentTime.toFormat("dd-MM-yyyy hh:mm a");
     const formattedCairoTime = DateTime.fromISO(cairoTime).setZone("Africa/Cairo").toFormat("dd-MM-yyyy hh:mm a");
+    const cairoSlot = appointmentTime.setZone("Africa/Cairo");
 
+    const sameDayBooking = await appointmentModel.findOne({
+        where: {
+            patient_id: id,
+            doctor_id: doctor.id,
+            dateTime: {
+                [Op.between]: [cairoSlot.startOf('day').toJSDate(), cairoSlot.endOf('day').toJSDate()]
+            }
+        }
+    })
+    if (sameDayBooking) {
+        return res.status(400).json({ message: 'you already have a booking with this doctor on this day' })
+    }
+
+    const clashSlot = await appointmentModel.findOne({
+        where: {
+            patient_id: id,
+            doctor_id: { [Op.ne]: doctor.id },
+            dateTime: {
+                [Op.between]: [
+                    new Date(appointmentTime.toJSDate().getTime() - 30 * 60000),
+                    new Date(appointmentTime.toJSDate().getTime() + 30 * 60000)
+                ]
+            }
+        }
+    })
+    if (clashSlot) {
+        return res.status(400).json({ message: 'you already have a booking at this time with another doctor' })
+    }
     let zoomData=null
     if(appointmenttype===AppointmentType.VIDEO){
         try{
@@ -171,27 +200,21 @@ export const AppointmentBooking=async(req,res)=>{
         }
     }
     
-    const booket=await appointmentModel.findOrCreate({
-        where:{patient_id:patient.id,doctor_id:doctor.id},
-        defaults:{
-            doctor_id :doctor.id,
-            dateTime:cairoTime,
-            patient_id :id,
-            zoomLink:zoomData?.join_url,
-            appointmenttype: appointmenttype || AppointmentType.IN_PERSON
-        }
+    const newAppointment=await appointmentModel.create({
+        doctor_id :doctor.id,
+        dateTime:cairoTime,
+        patient_id :id,
+        zoomLink:zoomData?.join_url,
+        appointmenttype: appointmenttype || AppointmentType.IN_PERSON
     })
-    if(!booket[1]){
-        return res.status(400).json({ message:"Appointment Booking already exist"});
-    }
     
     
     emitter.emit('sendEmail', {
         subject: 'Your Booking Details',
         html: `
         <h1>Appointment Confirmation</h1>
-        <p><strong>Appointment ID:</strong> ${booket[0].id}</p>
-        <p><strong>Status:</strong> ${booket[0].appointmentStatus}</p>
+        <p><strong>Appointment ID:</strong> ${newAppointment.id}</p>
+        <p><strong>Status:</strong> ${newAppointment.appointmentStatus}</p>
         <p><strong>Date & Time:</strong> ${formattedCairoTime} (Cairo Time)</p>
         <p><strong>Patient:</strong> ${esc(patient.patientName)}</p>
         <p><strong>Doctor:</strong> ${esc(doctor.doctorName)}</p>
