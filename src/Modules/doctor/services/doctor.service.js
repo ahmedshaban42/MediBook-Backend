@@ -84,7 +84,7 @@ export const updateprofiledata=async(req,res)=>{
     if(specialization){
         doctor.specialization=specialization
     }
-    if(experienceYears){
+    if(experienceYears!==undefined){
         doctor.experienceYears=experienceYears
     }
     await doctor.save()
