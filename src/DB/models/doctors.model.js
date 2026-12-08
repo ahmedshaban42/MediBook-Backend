@@ -72,7 +72,7 @@ doctormodel.init({
         defaultValue: 'doctor'
     },
     averageRating:{
-        type:DataTypes.INTEGER,
+        type:DataTypes.FLOAT,
         allowNull:true
     },
     profileImage:{
