@@ -58,22 +58,3 @@ export const connection = async () => {
     
 
 // }
-
-
-
-
-
-
-
-
-
-
-
-
-
-// // export const sequelizeconfig = new Sequelize('sql8772777', 'sql8772777', 'bTXFXqyDIu', {
-// //     host: 'sql8.freesqldatabase.com',
-// //     dialect: 'mysql',
-// //     port: 3306,
-// //     logging: false, 
-// // });
