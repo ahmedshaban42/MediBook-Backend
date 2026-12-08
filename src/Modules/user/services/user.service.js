@@ -20,7 +20,7 @@ export const getPatientProfile=async(req,res)=>{
     const {id}=req.loggedinuser
 
     const patient=await patientModel.findByPk(id,{
-        attributes:{exclude:['password','confirmotp','otpExpiresAt','phone']}
+        attributes:{exclude:['password','confirmotp','otpExpiresAt']}
     })
     if(!patient){
         return res.status(404).json({message:'can not find patient'})
@@ -45,7 +45,7 @@ export const updateprofiledata=async(req,res)=>{
         patient.patientName=patientName
     }
     if(phone){
-        patient.phone=hashSync(phone,+process.env.SALT)
+        patient.phone=phone
     }
     if(DOB){
         patient.DOB=DOB
