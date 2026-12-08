@@ -116,7 +116,7 @@ export const updatepassword=async(req,res)=>{
 export const getAallDoctors=async(req,res)=>{
 
     const doctors=await doctormodel.findAll({
-        attributes: { exclude: ['password','isVerified','otpExpiresAt','confirmotp','role','updatedAt','createdAt'] }
+        attributes: { exclude: ['password','isVerified','otpExpiresAt','confirmotp','role','updatedAt','createdAt','email','phone','DOB'] }
     })
     if (doctors.length === 0){
         return res.status(404).json({message:'can not find doctors'})
