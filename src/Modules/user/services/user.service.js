@@ -147,7 +147,7 @@ export const AppointmentBooking=async(req,res)=>{
         return res.status(400).json({ message: "Reservations allowed during the year 20299" });
     }
 
-    const hour = appointmentTime.hour;
+    const hour = appointmentTime.setZone("Africa/Cairo").hour;
     if (hour < 8 || hour >= 20) {
         return res.status(400).json({ message: "Bookings can be made from 8 am to 8 pm" });
     }
@@ -266,7 +266,7 @@ export const ModifyBookingDate=async(req,res)=>{
         return res.status(400).json({ message: `please choose a future date `});
     }
 
-    const hour = appointmentTime.hour;
+    const hour = appointmentTime.setZone("Africa/Cairo").hour;
     if (hour < 8 || hour >= 20) {
         return res.status(400).json({ message: "Bookings can be made from 8 am to 8 pm" });
     }
