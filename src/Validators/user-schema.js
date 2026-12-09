@@ -6,10 +6,13 @@ export const updateprofiledataSchema={
     body:Joi.object({
         patientName:nameField,
         newemail:emailField,
+        currentPassword:Joi.string().max(64),
         phone:phoneField,
         DOB:pastDate,
         bloodtype:Joi.string().valid(...Object.values(bloodtype))
     }).min(1)
+        .with('newemail','currentPassword')
+        .messages({'object.with':'currentPassword is required to change the email'})
 }
 
 export const updatepasswordSchema={
@@ -102,23 +105,3 @@ export const CancellationSchema={
         }),
     })
 }
-
-// export const profileImageSchema={
-//     file:Joi.object({
-//         originalname: Joi.string().required(),
-//         mimetype: Joi.string().valid('image/jpeg', 'image/png', 'image/webp',).required(),
-//         size: Joi.number().max(5 * 1024 * 1024).required(),
-//         path: Joi.string().required()
-//     })
-// }
-
-
-// export const profileImageSchema = Joi.object({
-//     file: Joi.object({
-//         originalname: Joi.string().required(),
-//         mimetype: Joi.string().valid('image/jpeg', 'image/png', 'image/webp', 'image/jpg').required(),
-//         size: Joi.number().max(5 * 1024 * 1024).required(),
-//         path: Joi.string().required()
-//     }).required()
-// });
-
