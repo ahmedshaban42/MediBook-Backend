@@ -1,4 +1,3 @@
-
 import patientModel from "../../../DB/models/patient.model.js"
 import { emitter } from "../../../Services/sent-email.service.js"
 import { compareSync, hashSync } from "bcrypt"
@@ -33,7 +32,7 @@ export const getPatientProfile=async(req,res)=>{
 
 export const updateprofiledata=async(req,res)=>{
     const {id}=req.loggedinuser
-    const {patientName,newemail,phone,DOB,bloodtype}=req.body
+    const {patientName,newemail,currentPassword,phone,DOB,bloodtype}=req.body
     
     const patient=await patientModel.findByPk(id)
     if(!patient){
@@ -53,6 +52,10 @@ export const updateprofiledata=async(req,res)=>{
         patient.bloodtype=bloodtype
     }
     if(newemail){
+        if(!compareSync(currentPassword,patient.password)){
+            return res.status(409).json({message:'current password is not correct'})
+        }
+
         const isemailexist=await patientModel.findOne({where:{email:newemail}})
 
         if(isemailexist){
