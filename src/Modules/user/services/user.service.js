@@ -4,11 +4,10 @@ import { emitter } from "../../../Services/sent-email.service.js"
 import { compareSync, hashSync } from "bcrypt"
 import blacklistmodel from "../../../DB/models/blacklist.model.js"
 import doctormodel from "../../../DB/models/doctors.model.js"
-import { Encryption,Decryption } from "../../../utils/encryption.utils.js"
 import appointmentModel from "../../../DB/models/appointment.model.js"
 import { DateTime } from "luxon";
+import {formatDateTimeIn , formatCairoDateTime}from '../../../utils/date-format.utils.js'
 import {cloudinary}from '../../../config/cloudinary.config.js'
-
 import MedicalHistoryModel from "../../../DB/models/MedicalHistory.model.js"
 import {createZoomMeeting} from '../../../utils/zoom.js' 
 import {AppointmentType}from '../../../constants/constants.js'
@@ -156,8 +155,9 @@ export const AppointmentBooking=async(req,res)=>{
 
     const cairoTime = appointmentTime.setZone("Africa/Cairo").toISO();
 
-    const formattedLocalTime = appointmentTime.toFormat("dd-MM-yyyy hh:mm a");
-    const formattedCairoTime = DateTime.fromISO(cairoTime).setZone("Africa/Cairo").toFormat("dd-MM-yyyy hh:mm a");
+
+    const formattedLocalTime = formatDateTimeIn(appointmentTime.toJSDate(), timezone);
+    const formattedCairoTime = formatCairoDateTime(appointmentTime.toJSDate());
     const cairoSlot = appointmentTime.setZone("Africa/Cairo");
 
     const sameDayBooking = await appointmentModel.findOne({
@@ -275,8 +275,9 @@ export const ModifyBookingDate=async(req,res)=>{
 
     const cairoTime = appointmentTime.setZone("Africa/Cairo").toISO();
 
-    const formattedLocalTime = appointmentTime.toFormat("dd-MM-yyyy hh:mm a");
-    const formattedCairoTime = DateTime.fromISO(cairoTime).setZone("Africa/Cairo").toFormat("dd-MM-yyyy hh:mm a");
+
+    const formattedLocalTime = formatDateTimeIn(appointmentTime.toJSDate(), timezone);
+    const formattedCairoTime = formatCairoDateTime(appointmentTime.toJSDate());
 
     
     await appointmentModel.update({dateTime:cairoTime},{where:{id:appointment.id}})

@@ -6,6 +6,7 @@ import patientModel from '../../../DB/models/patient.model.js'
 import appointmentModel from '../../../DB/models/appointment.model.js'
 import adminModel from '../../../DB/models/admin.model.js'
 import { DateTime } from 'luxon'
+import {formatCairoDateTime}from '../../../utils/date-format.utils.js'
 import { Op } from 'sequelize'
 import { Sequelize } from 'sequelize'
 import { compareSync } from "bcrypt"
@@ -127,9 +128,7 @@ export const BookingReview=async(req,res)=>{
             <h1>Appointment Details</h1>
             <p><strong>Appointment ID:</strong> ${appointmentData.id}</p>
             <p><strong>Status:</strong> ${appointmentData.appointmentStatus}</p>
-            <p><strong>Date & Time:</strong>
-            ${DateTime.fromJSDate(appointmentData.dateTime).setZone('Africa/Cairo').toFormat('dd-MM-yyyy hh:mm a')}
-            (Cairo Time)</p>
+            <p><strong>Date & Time:</strong> ${formatCairoDateTime(appointmentData.dateTime)} (Cairo Time)</p
             <p><strong>Patient:</strong> ${esc(patient.patientName)}</p>
             <p><strong>Doctor:</strong> ${esc(doctor.doctorName)}</p>
             <p><strong>Doctor's Specialty:</strong> ${esc(doctor.specialization)}</p>

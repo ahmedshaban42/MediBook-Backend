@@ -1,5 +1,5 @@
 import { esc } from './escapeHtml.utils.js'
-
+import {formatCairoDate}from './date-format.utils.js'
 export const generatePrescriptionHTML = (data) => `
   <html>
     <head>
@@ -74,7 +74,8 @@ export const generatePrescriptionHTML = (data) => `
           </div>
         </header>
 
-        <div class="section"><span class="label">Date:</span> ${new Date().toLocaleDateString()}</div>
+
+        <div class="section"><span class="label">Date:</span> ${formatCairoDate(new Date())}</div>
         <div class="section"><span class="label">Appointment ID:</span> ${data.appointmentID}</div>
         <div class="section"><span class="label">Patient Name:</span> ${esc(data.patientName)}</div>
         <div class="section"><span class="label">Diagnosis:</span> ${esc(data.diagnosis)}</div>
