@@ -269,3 +269,33 @@ export const updateMedicalHistory=async(req,res)=>{
     await MH.save()
     return res.status(200).json({ message: 'Medical history updated successfully', data: MH })
 }
+
+export const downloadPrescription=async(req,res)=>{
+    const {id:patient_id}=req.loggedinuser
+    const {MedicalHistory_id}=req.params
+
+    const MH=await MedicalHistoryModel.findOne({where:{id:MedicalHistory_id,patient_id}})
+    if(!MH){
+        return res.status(404).json({message:'medical history not found'})
+    }
+    const patient=await patientModel.findByPk(patient_id)
+    const doctor=await doctormodel.findByPk(MH.doctor_id)
+    if(!patient||!doctor){
+        return res.status(404).json({message:'can not build the prescription'})
+    }
+
+    const data={
+        appointmentID:MH.appointment_id,
+        patientName:patient.patientName,
+        doctorName:doctor.doctorName,
+        doctorspecialization:doctor.specialization,
+        diagnosis:MH.diagnosis,
+        notes:MH.notes,
+        medications:MH.medications,
+        requestedTests:MH.requestedTests
+    }
+    const html=generatePrescriptionHTML(data)
+    const fileName=`prescription-${MH.appointment_id}.pdf`
+    const filePath=await generatePDF(html,fileName)
+    return res.download(filePath,fileName)
+}

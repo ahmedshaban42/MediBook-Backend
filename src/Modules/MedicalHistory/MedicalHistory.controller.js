@@ -9,7 +9,7 @@ import doctormodel from "../../DB/models/doctors.model.js";
 import {
     createMedicalHistory,getMedicalHistoryforDoctorUsingId,getAllMedicalHistoryforDoctor,
     getMedicalHistoryforPatientUsingId,getAllMedicalHistoryforPatient,getMedicalHistoryForAdmin,
-    updateMedicalHistory
+    updateMedicalHistory,downloadPrescription
 }from './services/MedicalHistory.service.js'
 import { checkConfirmedAppointment } from "../../Middleware/checkConfirmedAppointment.middleware.js";
 import { validationMW } from "../../Middleware/validation.middleware.js";
@@ -44,7 +44,12 @@ MedicalHistory.get('/patient-medical-history/:MedicalHistory_id',
     errorHandler(validationMW(medicalHistoryIdParam)),
     errorHandler(getMedicalHistoryforPatientUsingId)
 )
-
+MedicalHistory.get('/prescription-pdf/:MedicalHistory_id',
+errorHandler(authenticationMiddleware()),
+errorHandler(authorizationMiddleware('patient')),
+errorHandler(validationMW(medicalHistoryIdParam)),
+errorHandler(downloadPrescription)
+)
 MedicalHistory.get('/patient-All-medical-history',
     errorHandler(authenticationMiddleware()),
     errorHandler(authorizationMiddleware('patient')),
