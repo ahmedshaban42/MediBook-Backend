@@ -6,7 +6,7 @@ import appointmentModel from '../../../DB/models/appointment.model.js'
 import { DateTime } from 'luxon'
 import { Op } from "sequelize";
 import appointmentFileModel from '../../../DB/models/appointmentFile.models.js'
-
+import patientModel from '../../../DB/models/patient.model.js'
 
 
 
@@ -149,6 +149,11 @@ export const getAllAppointmentInday=async(req,res)=>{
                     as:'appointmentFileData',
                     attributes:{exclude:['createdAt','updatedAt']},
                 },
+                {
+                    model:patientModel,
+                    as:'patientData',
+                    attributes:['id','patientName']
+                }
             ],
             order: [["dateTime", "ASC"]],
         });
