@@ -67,7 +67,6 @@ export const generatePrescriptionHTML = (data) => `
             <div class="clinic-info">
               Dr. ${esc(data.doctorName)}<br/>
               ${esc(data.doctorspecialization)}<br/>
-              ${esc(data.doctorphone)}
             </div>
           </div>
           <div>

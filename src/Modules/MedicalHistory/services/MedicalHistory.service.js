@@ -54,7 +54,6 @@ export const createMedicalHistory =async(req,res)=>{
         patientName:patient.patientName,
         doctorName:doctor.doctorName,
         doctorspecialization:doctor.specialization,
-        doctorphone:doctor.phone,
         diagnosis,
         notes,
         medications,
