@@ -22,10 +22,10 @@ export const sequelizeconfig = new Sequelize(
 export const connection = async () => {
   try {
     await sequelizeconfig.authenticate();
-    await sequelizeconfig.sync({ alter: true, force: false });
+    await sequelizeconfig.sync();
     console.log("doooooooone");
   } catch (error) {
-    console.log("big errrror", error);
+    console.log("big errrror", error.message);
   }
 }
 
