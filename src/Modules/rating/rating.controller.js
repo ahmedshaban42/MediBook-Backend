@@ -6,7 +6,7 @@ import { errorHandler } from "../../Middleware/error-handeller.middleware.js";
 import { authenticationMiddleware,authorizationMiddleware } from "../../Middleware/authentication.middleware.js";
 
 
-import {addRatind,getDoctorRating,getAllRatings,deleteRating}from './services/rating.service.js'
+import {addRatind , getDoctorRating , getAllRatings , deleteRating , getMyRatings}from './services/rating.service.js'
 
 import { roles } from "../../constants/constants.js";
 import {validationMW}from '../../Middleware/validation.middleware.js'
@@ -37,4 +37,11 @@ rating.delete('/delete-rating/:ratingid',
     errorHandler(validationMW(ratingIdParam)),
     errorHandler(deleteRating)
 )
+
+rating.get('/my-ratings',
+    errorHandler(authenticationMiddleware()),
+    errorHandler(authorizationMiddleware('patient')),
+    errorHandler(getMyRatings)
+)
+
 export default rating

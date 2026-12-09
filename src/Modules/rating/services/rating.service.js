@@ -92,3 +92,15 @@ export const deleteRating=async(req,res)=>{
     await doctormodel.update({averageRating:avg},{where:{id:doctorid}})
     return res.status(200).json({message:'delete rating succcessfully'})
 }
+
+
+
+
+export const getMyRatings=async(req,res)=>{
+    const {id:patient_id}=req.loggedinuser
+    const ratings=await ratingModel.findAll({
+        where:{patient_id},
+        attributes:['id','doctor_id','rating','comment']
+    })
+    return res.status(200).json({message:'your ratings',ratings})
+}
