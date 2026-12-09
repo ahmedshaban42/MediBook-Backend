@@ -2,7 +2,7 @@ import "./config/env.js";
 import express from 'express'
 import { connection } from './DB/conection.js'
 import cors from "cors"
-
+import helmet from "helmet";
 import routerhandellar from './utils/router-handrller.utils.js'
 import patientModel from './DB/models/patient.model.js'
 import doctormodel from './DB/models/doctors.model.js'
@@ -29,6 +29,8 @@ const corsOptions={
 const bootstrab=()=>{
     const app=express()
     app.set('trust proxy',1)
+    app.disable('x-powered by')
+    app.use(helmet)
     const port=process.env.PORT
 
     connection()
