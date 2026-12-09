@@ -57,6 +57,12 @@ export const generatePrescriptionHTML = (data) => `
           font-style: italic;
           color: #2c3e50;
         }
+          logo {
+          font-size: 20px;
+          font-weight: 700;
+          color: #2c3e50;
+          letter-spacing: 0.5px;
+        }
       </style>
     </head>
     <body>
@@ -70,7 +76,8 @@ export const generatePrescriptionHTML = (data) => `
             </div>
           </div>
           <div>
-            <img src="https://i.imgur.com/U4tFfTg.png" alt="clinic logo" width="80" />
+            <div class="logo">MediBook</div>
+
           </div>
         </header>
 
