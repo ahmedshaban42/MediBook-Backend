@@ -23,10 +23,8 @@ export const CheckBookingDates=()=>{
             where: {
                 doctor_id,
                 dateTime: {
-                    [Op.between]: [
-                        new Date(appointmentTime.toJSDate().getTime() - 30 * 60000), 
-                        new Date(appointmentTime.toJSDate().getTime() + 30 * 60000) 
-                    ]
+                    [Op.gt]: new Date(appointmentTime.toJSDate().getTime() - 30 * 60000),
+                    [Op.lt]: new Date(appointmentTime.toJSDate().getTime() + 30 * 60000)
                 }
             }
         });

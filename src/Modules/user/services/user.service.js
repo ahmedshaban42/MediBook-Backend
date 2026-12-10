@@ -184,10 +184,8 @@ export const AppointmentBooking=async(req,res)=>{
             patient_id: id,
             doctor_id: { [Op.ne]: doctor.id },
             dateTime: {
-                [Op.between]: [
-                    new Date(appointmentTime.toJSDate().getTime() - 30 * 60000),
-                    new Date(appointmentTime.toJSDate().getTime() + 30 * 60000)
-                ]
+                [Op.gt]: new Date(appointmentTime.toJSDate().getTime() - 30 * 60000),
+                [Op.lt]: new Date(appointmentTime.toJSDate().getTime() + 30 * 60000)
             }
         }
     })
@@ -321,16 +319,27 @@ export const ModifyBookingDate=async(req,res)=>{
             patient_id: id,
             doctor_id: { [Op.ne]: doctor.id },
             dateTime: {
-                [Op.between]: [
-                    new Date(appointmentTime.toJSDate().getTime() - 30 * 60000),
-                    new Date(appointmentTime.toJSDate().getTime() + 30 * 60000)
-                ]
+                [Op.gt]: new Date(appointmentTime.toJSDate().getTime() - 30 * 60000),
+                [Op.lt]: new Date(appointmentTime.toJSDate().getTime() + 30 * 60000)
             }
         }
     })
     if (clashSlot) {
         return res.status(400).json({ message: 'you already have a booking at this time with another doctor' })
     }
+    const from = new Date(appointmentTime.toJSDate().getTime() - 30 * 60000)
+    const to = new Date(appointmentTime.toJSDate().getTime() + 30 * 60000)
+    const doctorBusy = await appointmentModel.findOne({ where: {
+        id: { [Op.ne]: appointment.id },
+        doctor_id: doctor.id,
+        dateTime: { [Op.gt]:from,[Op.lt]:to }
+    }})
+    if (doctorBusy) {
+    return res.status(400).json({
+    message: 'the doctor already has an appointment within 30 minutes of this time'
+    })
+    }
+
     try{
         await appointmentModel.update({dateTime:cairoTime},{where:{id:appointment.id}})
     }catch(error){
