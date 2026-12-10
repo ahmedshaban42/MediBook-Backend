@@ -5,7 +5,7 @@ import {emitter} from '../../../../Services/sent-email.service.js'
 import { generateToken } from "../../../../utils/token.utils.js"
 import {v4 as uuidv4}from 'uuid'
 import { Sequelize, where } from "sequelize"
-import { signOutSession } from "../../../../Services/sign-out.service.js"
+import { signOutSession } from "../../../../Services/signout.service.js"
 
 
 
