@@ -76,7 +76,7 @@ export const getDoctorRating=async(req,res)=>{
     if(rating.length===0){
         return res.status(400).json({message:"This doctor has no ratings yet"})
     }
-    return res.status(201).json({ message: "Doctor ratings retrieved successfully",rating })
+    return res.status(200).json({ message: "Doctor ratings retrieved successfully",rating })
 }
 
 
