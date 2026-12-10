@@ -23,6 +23,7 @@ const buildRawMessage = ({ to, subject, html, attachments = [] }) => {
   const headers = [
     `From: "MediBook" <${SENDER}>`,
     `To: ${to}`,
+    `Date: ${new Date().toUTCString()}`,
     `Subject: =?UTF-8?B?${Buffer.from(subject || '', 'utf8').toString('base64')}?=`,
     'MIME-Version: 1.0',
   ]
