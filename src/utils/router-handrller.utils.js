@@ -56,7 +56,7 @@ const routerhandellar=(app)=>{
     app.use('/AppointmentFiles',appointmentFileController)
 
 
-
+    app.use((req,res)=>res.status(404).json({message:'route not found'}))
 
     app.use(globalhandelrMW)
 }
