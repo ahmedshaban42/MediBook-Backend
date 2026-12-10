@@ -61,7 +61,7 @@ export const authorizationMiddleware=(allowroles)=>{
         const {role}=req.loggedinuser
         const isrloeallowed=allowroles.includes(role)
         if(!isrloeallowed){
-            return res.status(403).json({message:'forbidden'})
+            return res.status(403).json({message:'unauthorized'})
         }
         next()
         

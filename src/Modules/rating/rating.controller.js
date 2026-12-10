@@ -33,7 +33,7 @@ rating.get('/get-all-rating',
 
 rating.delete('/delete-rating/:ratingid',
     errorHandler(authenticationMiddleware()),
-    errorHandler(authorizationMiddleware(roles.Admin)),
+    errorHandler(authorizationMiddleware([roles.Admin,roles.PATIENT])),
     errorHandler(validationMW(ratingIdParam)),
     errorHandler(deleteRating)
 )

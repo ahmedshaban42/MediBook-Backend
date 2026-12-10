@@ -84,14 +84,24 @@ export const getAllRatings=async(req,res)=>{
 }
 
 export const deleteRating=async(req,res)=>{
-    const {id:Adminid}=req.loggedinuser
+    const {id,role}=req.loggedinuser
     const {ratingid}=req.params
     const rating=await ratingModel.findByPk(ratingid)
     if(!rating){
         return res.status(404).json({message:'can not find rating'})
     }
+    const where={id:ratingid}
+    if(role==='patient'){
+        if(rating.patient_id!==id){
+            return res.status(403).json({message:'you can only delete your own rating'})
+        }
+        where.patient_id=id
+    }
     const doctorid=rating.doctor_id
-    await ratingModel.destroy({where:{id:ratingid}})
+    const deleted=await ratingModel.destroy({where})
+    if(!deleted){
+        return res.status(404).json({message:'can not find rating'})
+    }
 
     const result=await ratingModel.findOne(
         {
@@ -101,7 +111,7 @@ export const deleteRating=async(req,res)=>{
     )
     const avg=parseFloat(result.dataValues.avg || 0)
     await doctormodel.update({averageRating:avg},{where:{id:doctorid}})
-    return res.status(200).json({message:'delete rating succcessfully'})
+    return res.status(200).json({message:'Rating deleted successfully.'})
 }
 
 

@@ -20,7 +20,8 @@ export const appointmentStatus={
 }
 
 export const roles={
-    Admin:'admin'
+    Admin:'admin',
+    PATIENT:'patient'
 }
 
 export const allowExtentionns=['image/jpeg']
