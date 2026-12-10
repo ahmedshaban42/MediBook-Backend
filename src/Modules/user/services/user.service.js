@@ -27,9 +27,6 @@ export const getPatientProfile=async(req,res)=>{
     res.status(200).json({message:'patient:',patient})
 }
 
-
-
-
 export const updateprofiledata=async(req,res)=>{
     const {id}=req.loggedinuser
     const {patientName,newemail,currentPassword,phone,DOB,bloodtype}=req.body
@@ -86,7 +83,6 @@ export const updateprofiledata=async(req,res)=>{
 
 
 }
-
 
 export const updatepassword=async(req,res)=>{
     const {id}=req.loggedinuser
@@ -205,15 +201,21 @@ export const AppointmentBooking=async(req,res)=>{
         }
     }
     
-    const newAppointment=await appointmentModel.create({
-        doctor_id :doctor.id,
-        dateTime:cairoTime,
-        patient_id :id,
-        zoomLink:zoomData?.join_url,
-        appointmenttype: appointmenttype || AppointmentType.IN_PERSON
-    })
-    
-    
+    let newAppointment
+    try{
+        newAppointment=await appointmentModel.create({
+            doctor_id :doctor.id,
+            dateTime:cairoTime,
+            patient_id :id,
+            zoomLink:zoomData?.join_url,
+            appointmenttype: appointmenttype || AppointmentType.IN_PERSON
+        })
+    }catch(error){
+        if(error.name === 'SequelizeUniqueConstraintError'){
+            return res.status(409).json({message:'this slot was just taken, please pick another time'})
+        }
+        throw error
+    }
     emitter.emit('sendEmail', {
         subject: 'Your Booking Details',
         html: `
@@ -238,7 +240,6 @@ export const AppointmentBooking=async(req,res)=>{
     });
     
 }
-
 
 
 export const ModifyBookingDate=async(req,res)=>{
@@ -379,7 +380,6 @@ export const getAllAppointments=async(req,res)=>{
 }
 
 
-
 export const uploadProfilePictureCloud=async(req,res)=>{
     const {id:patientid}=req.loggedinuser
     const {file}=req
@@ -401,8 +401,6 @@ export const uploadProfilePictureCloud=async(req,res)=>{
 
     res.status(200).json({ message: 'Patient image updated successfully', patient:{profileImageUrl:secure_url,coverImageUrl:patient.coverImageUrl} });
 }
-
-
 
 
 export const uploadCoverPictureCloud=async(req,res)=>{
@@ -451,8 +449,6 @@ export const deleteProfilePictureCloud=async(req,res)=>{
     )
     res.json({ message: 'Patient image delete successfully' });
 }
-
-
 
 
 export const deleteCoverPictureCloud=async(req,res)=>{

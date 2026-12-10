@@ -37,7 +37,10 @@ appointmentModel.init({
     sequelize:sequelizeconfig,
     tableName:'tbl_appointments',
     timestamps:true,
-    freezeTableName:true
+    freezeTableName:true,
+    indexes:[
+        { name:'uq_doctor_slot', unique:true, fields:['doctor_id','dateTime'] }
+    ]
 })
 
 export default appointmentModel
