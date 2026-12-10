@@ -283,9 +283,47 @@ export const ModifyBookingDate=async(req,res)=>{
     const formattedLocalTime = formatDateTimeIn(appointmentTime.toJSDate(), timezone);
     const formattedCairoTime = formatCairoDateTime(appointmentTime.toJSDate());
 
-    
-    await appointmentModel.update({dateTime:cairoTime},{where:{id:appointment.id}})
 
+
+    const cairoSlot = appointmentTime.setZone("Africa/Cairo")
+    const sameDayBooking=await appointmentModel.findOne({
+        where:{
+            id:{[Op.ne]:appointmentid},
+            patient_id:id,
+            doctor_id:doctor.id,
+            dateTime: {
+                [Op.between]: [cairoSlot.startOf('day').toJSDate(), cairoSlot.endOf('day').toJSDate()]
+            }
+        }
+    })
+    if(sameDayBooking){
+        return res.status(400).json({ message: 'you already have a booking with this doctor on this day' })
+    }
+
+    const clashSlot=await appointmentModel.findOne({
+        where:{
+            id: { [Op.ne]: appointment.id },
+            patient_id: id,
+            doctor_id: { [Op.ne]: doctor.id },
+            dateTime: {
+                [Op.between]: [
+                    new Date(appointmentTime.toJSDate().getTime() - 30 * 60000),
+                    new Date(appointmentTime.toJSDate().getTime() + 30 * 60000)
+                ]
+            }
+        }
+    })
+    if (clashSlot) {
+        return res.status(400).json({ message: 'you already have a booking at this time with another doctor' })
+    }
+    try{
+        await appointmentModel.update({dateTime:cairoTime},{where:{id:appointment.id}})
+    }catch(error){
+        if(error.name==='SequelizeUniqueConstraintError'){
+            return res.status(409).json({message:'this slot was just taken, please pick another time'})
+        }
+        throw error
+    }
 
     emitter.emit('sendEmail', {
         subject: 'Your Booking Details',
