@@ -1,4 +1,3 @@
-
 import { DATE } from "sequelize";
 import appointmentModel from "../../../DB/models/appointment.model.js";
 import doctormodel from "../../../DB/models/doctors.model.js";
@@ -62,7 +61,7 @@ export const createMedicalHistory =async(req,res)=>{
     const html=generatePrescriptionHTML(data)
 
     const fileName = `prescription-${appointment.id}.pdf`;
-    const filePath = await generatePDF(html, fileName);  
+    const pdf = await generatePDF(html);
 
     await newMedicalHistory.save()
     emitter.emit("sendEmail",{
@@ -71,8 +70,8 @@ export const createMedicalHistory =async(req,res)=>{
         html,
         attachments:[
             {
-                filename: fileName,  
-                path: filePath  
+                filename: fileName,
+                content: pdf
             }
         ]
 
@@ -296,6 +295,6 @@ export const downloadPrescription=async(req,res)=>{
     }
     const html=generatePrescriptionHTML(data)
     const fileName=`prescription-${MH.appointment_id}.pdf`
-    const filePath=await generatePDF(html,fileName)
-    return res.download(filePath,fileName)
+    const pdf=await generatePDF(html)
+    return res.attachment(fileName).send(pdf)
 }
