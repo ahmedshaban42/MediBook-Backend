@@ -155,6 +155,9 @@ export const AppointmentBooking=async(req,res)=>{
     if (minute !== 0 && minute !== 30) {
         return res.status(400).json({ message: "appointments start every 30 minutes, please pick :00 or :30" });
     }
+    if (appointmentTime > DateTime.now().plus({ days: 90 })) {
+        return res.status(400).json({ message: "bookings can be made up to 90 days ahead" });
+    }
 
     const cairoTime = appointmentTime.setZone("Africa/Cairo").toISO();
 
@@ -275,6 +278,9 @@ export const ModifyBookingDate=async(req,res)=>{
     if (appointmentTime < DateTime.now()) {
         return res.status(400).json({ message: `please choose a future date `});
     }
+    if (appointmentTime > DateTime.now().plus({ days: 90 })) {
+        return res.status(400).json({ message: "bookings can be made up to 90 days ahead" });
+    }
 
     const hour = appointmentTime.setZone("Africa/Cairo").hour;
     if (hour < 8 || hour >= 20) {
@@ -284,6 +290,7 @@ export const ModifyBookingDate=async(req,res)=>{
     if (minute !== 0 && minute !== 30) {
         return res.status(400).json({ message: "appointments start every 30 minutes, please pick :00 or :30" });
     }
+    
 
     const cairoTime = appointmentTime.setZone("Africa/Cairo").toISO();
 
