@@ -9,7 +9,7 @@ import {formatDateTimeIn , formatCairoDateTime}from '../../../utils/date-format.
 import {cloudinary}from '../../../config/cloudinary.config.js'
 import MedicalHistoryModel from "../../../DB/models/MedicalHistory.model.js"
 import {createZoomMeeting} from '../../../utils/zoom.js' 
-import {AppointmentType}from '../../../constants/constants.js'
+import {AppointmentType,appointmentStatus}from '../../../constants/constants.js'
 import fs from 'fs'
 import { esc } from "../../../utils/escapeHtml.utils.js"
 import { Op } from "sequelize"
@@ -346,41 +346,49 @@ export const ModifyBookingDate=async(req,res)=>{
     });
 }
 export const Cancellation = async (req, res) => {
-  try {
+    try {
     const { id } = req.loggedinuser;
     const { appointmentid } = req.body;
 
     if (!appointmentid) {
-      return res.status(400).json({ message: 'appointmentid is required' });
+        return res.status(400).json({ message: 'appointmentid is required' });
     }
 
     const patient = await patientModel.findByPk(id);
     if (!patient) {
-      return res.status(404).json({ message: 'Patient not found' });
+        return res.status(404).json({ message: 'Patient not found' });
     }
 
     
     const appointment = await appointmentModel.findOne({
-      where: { id: appointmentid, patient_id: id },
+        where: { id: appointmentid, patient_id: id },
     });
     if (!appointment) {
-      return res.status(404).json({ message: 'Appointment not found' });
+        return res.status(404).json({ message: 'Appointment not found' });
     }
 
-    
+    if (appointment.appointmentStatus === appointmentStatus.COMPLETED) {
+        return res.status(409).json({ message: 'a completed appointment cannot be cancelled' });
+    }
+
+    const prescription = await MedicalHistoryModel.findOne({ where: { appointment_id: appointment.id } });
+    if (prescription) {
+        return res.status(409).json({ message: 'this appointment has a prescription and cannot be cancelled' });
+    }
+
     await appointment.destroy();
 
     emitter.emit('sendEmail', {
-      subject: 'Your booking has been cancelled',
-      html: `<h1>You have cancelled your appointment with the doctor</h1>`,
-      to: patient.email,
+        subject: 'Your booking has been cancelled',
+        html: `<h1>You have cancelled your appointment with the doctor</h1>`,
+        to: patient.email,
     });
 
     return res.status(200).json({ message: 'Appointment cancelled successfully' });
-  } catch (error) {
-    console.error(error);
-    return res.status(500).json({ message: 'Internal server error' });
-  }
+    } catch (error) {
+        console.error(error);
+        return res.status(500).json({ message: 'Internal server error' });
+    }
 };
 export const getAllAppointments=async(req,res)=>{
     const {id}=req.loggedinuser
