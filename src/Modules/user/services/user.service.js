@@ -151,6 +151,10 @@ export const AppointmentBooking=async(req,res)=>{
     if (hour < 8 || hour >= 20) {
         return res.status(400).json({ message: "Bookings can be made from 8 am to 8 pm" });
     }
+    const minute = appointmentTime.setZone("Africa/Cairo").minute;
+    if (minute !== 0 && minute !== 30) {
+        return res.status(400).json({ message: "appointments start every 30 minutes, please pick :00 or :30" });
+    }
 
     const cairoTime = appointmentTime.setZone("Africa/Cairo").toISO();
 
@@ -275,6 +279,10 @@ export const ModifyBookingDate=async(req,res)=>{
     const hour = appointmentTime.setZone("Africa/Cairo").hour;
     if (hour < 8 || hour >= 20) {
         return res.status(400).json({ message: "Bookings can be made from 8 am to 8 pm" });
+    }
+    const minute = appointmentTime.setZone("Africa/Cairo").minute;
+    if (minute !== 0 && minute !== 30) {
+        return res.status(400).json({ message: "appointments start every 30 minutes, please pick :00 or :30" });
     }
 
     const cairoTime = appointmentTime.setZone("Africa/Cairo").toISO();
