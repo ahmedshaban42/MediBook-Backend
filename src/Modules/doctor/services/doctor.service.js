@@ -88,7 +88,7 @@ export const updateprofiledata=async(req,res)=>{
         doctor.experienceYears=experienceYears
     }
     await doctor.save()
-    res.status(200).json({message:'update profile successfuly if you change update email confirm it by otp'})
+    res.status(200).json({message:'profile updated successfully; if you changed your email, confirm it by the code we sent'})
 
 }
 

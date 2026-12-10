@@ -12,7 +12,7 @@ export const authenticationMiddleware=()=>{
         const accesstoken = authHeader && authHeader.split(' ')[1];
 
         if(!accesstoken){
-            return res.status(401).json({message:'plasse enter access token'})
+            return res.status(401).json({message:'please enter access token'})
         }
 
         let decodeddata
@@ -24,7 +24,7 @@ export const authenticationMiddleware=()=>{
 
         const isblacklistedtoken=await blacklistmodel.findOne({where:{tokenid:decodeddata.jti}})
         if(isblacklistedtoken){
-            return res.status(401).json({message:'plasse login frist'})
+            return res.status(401).json({message:'please login first'})
         }
 
         let user;

@@ -28,14 +28,14 @@ const authlimit=rateLimit({
         const email=(req.body&&req.body.email)?String(req.body.email).toLowerCase().trim():''
         return email?`auth|${email}`:req.ip
     },
-    message:{message:'too many attempts, try agen later'},
+    message:{message:'too many attempts, try again later'},
 })
 const limit=rateLimit({
     windowMs:15*60*1000,
     limit:10000,
     standardHeaders:true,
     legacyHeaders:false,
-    message:{message:'too many attempts, try agen later'},
+    message:{message:'too many attempts, try again later'},
 })
 const routerhandellar=(app)=>{
     app.use(limit)

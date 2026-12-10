@@ -78,10 +78,7 @@ export const updateprofiledata=async(req,res)=>{
         })
     }
     await patient.save()
-    res.status(200).json({message:'update profile successfuly if you change update email confirm it by otp'})
-
-
-
+    res.status(200).json({message:'profile updated successfully; if you changed your email, confirm it by the code we sent'})
 }
 
 export const updatepassword=async(req,res)=>{

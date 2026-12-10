@@ -6,8 +6,6 @@ export const CheckBookingDates=()=>{
     return async (req,res,next)=>{
         const {dateTime,doctor_id,timezone}=req.body
 
-        const datenow = DateTime.now().setZone("Africa/Cairo").startOf('day');
-
         const appointmentTime = DateTime.fromFormat(dateTime, "dd-MM-yyyy hh:mm a", { zone: timezone });
         if (!appointmentTime.isValid) {
             return res.status(400).json({ message: "Invalid datetime format. Use dd-MM-yyyy hh-mm AM or PM" });
@@ -15,8 +13,9 @@ export const CheckBookingDates=()=>{
 
         const appointmentCairo = appointmentTime.setZone("Africa/Cairo");
 
-        if(datenow.ts>=appointmentCairo.startOf('day').ts){
-            return res.status(400).json({ message: "Please book future appointments" });
+
+        if(appointmentCairo < DateTime.now().setZone("Africa/Cairo")){
+            return res.status(400).json({ message: "Please book a future time" });
         }
 
         const existingBooking = await appointmentModel.findOne({
