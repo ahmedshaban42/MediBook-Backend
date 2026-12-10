@@ -2,10 +2,10 @@ import { compareSync, hashSync } from "bcrypt"
 import patientModel from "../../../../DB/models/patient.model.js"
 import {Decryption,Encryption} from '../../../../utils/encryption.utils.js'
 import {emitter} from '../../../../Services/sent-email.service.js'
-import { generateToken,verifyToken } from "../../../../utils/token.utils.js"
+import { generateToken } from "../../../../utils/token.utils.js"
 import {v4 as uuidv4}from 'uuid'
 import { Sequelize, where } from "sequelize"
-import blacklistmodel from "../../../../DB/models/blacklist.model.js"
+import { signOutSession } from "../../../../Services/sign-out.service.js"
 
 
 
@@ -192,28 +192,5 @@ export const resetpassword=async(req,res)=>{
 
 
 export const signout=async(req,res)=>{
-    const {accesstoken,refreshtoken}=req.headers
-    const verifyaccesstoken=verifyToken({data:accesstoken,sk:process.env.JWT_ACCESS_TOKEN_SECRETKEY_LOGIN})
-    const verifyrefreshtoken=verifyToken({data:refreshtoken,sk:process.env.JWT_REFRESH_TOKEN_SECRETKEY_LOGIN})
-
-    const [isAccessTokenBlacklisted, isRefreshTokenBlacklisted] = await Promise.all([
-        blacklistmodel.findOne({ where: { tokenid: verifyaccesstoken.jti } }),
-        blacklistmodel.findOne({ where: { tokenid: verifyrefreshtoken.jti } })
-    ]);
-
-    if(isAccessTokenBlacklisted&&isRefreshTokenBlacklisted){
-        return res.status(200).json({message:'already logout'})
-    }
-    await blacklistmodel.bulkCreate([
-        {
-            tokenid:verifyaccesstoken.jti,
-            expirydata:verifyaccesstoken.exp
-        }
-        ,
-        {
-            tokenid:verifyrefreshtoken.jti,
-            expirydata:verifyrefreshtoken.exp
-        }])
-        res.status(200).json({message:'logout susseccfully'})
-
+    return signOutSession(req,res)
 }

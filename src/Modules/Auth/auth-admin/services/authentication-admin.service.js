@@ -3,6 +3,7 @@ import adminModel from "../../../../DB/models/admin.model.js";
 import { generateToken,verifyToken } from "../../../../utils/token.utils.js";
 import {v4 as uuidv4}from 'uuid'
 import { compareSync } from "bcrypt";
+import { signOutSession } from "../../../../Services/sign-out.service.js"
 
 
 export const signInadmin=async(req,res)=>{
@@ -39,28 +40,5 @@ export const signInadmin=async(req,res)=>{
 
 
 export const signoutadmin=async(req,res)=>{
-    const {accesstoken,refreshtoken}=req.headers
-    const verifyaccesstoken=verifyToken({data:accesstoken,sk:process.env.JWT_ACCESS_TOKEN_SECRETKEY_LOGIN})
-    const verifyrefreshtoken=verifyToken({data:refreshtoken,sk:process.env.JWT_REFRESH_TOKEN_SECRETKEY_LOGIN})
-
-    const [isAccessTokenBlacklisted, isRefreshTokenBlacklisted] = await Promise.all([
-        blacklistmodel.findOne({ where: { tokenid: verifyaccesstoken.jti } }),
-        blacklistmodel.findOne({ where: { tokenid: verifyrefreshtoken.jti } })
-    ]);
-
-    if(isAccessTokenBlacklisted&&isRefreshTokenBlacklisted){
-        return res.status(200).json({message:'already logout'})
-    }
-    await blacklistmodel.bulkCreate([
-        {
-            tokenid:verifyaccesstoken.jti,
-            expirydata:verifyaccesstoken.exp
-        }
-        ,
-        {
-            tokenid:verifyrefreshtoken.jti,
-            expirydata:verifyrefreshtoken.exp
-        }])
-        res.status(200).json({message:'logout susseccfully'})
-
+    return signOutSession(req,res)
 }
