@@ -393,9 +393,18 @@ export const Cancellation = async (req, res) => {
 
     await appointment.destroy();
 
+    const cancelledDoctor = await doctormodel.findByPk(appointment.doctor_id);
+
     emitter.emit('sendEmail', {
         subject: 'Your booking has been cancelled',
-        html: `<h1>You have cancelled your appointment with the doctor</h1>`,
+        html: `
+            <h1>Your appointment has been cancelled</h1>
+            <p><strong>Appointment ID:</strong> ${appointment.id}</p>
+            <p><strong>Date & Time:</strong> ${formatCairoDateTime(appointment.dateTime)} (Cairo Time)</p>
+            <p><strong>Doctor:</strong> ${esc(cancelledDoctor?.doctorName)}</p>
+            <p><strong>Doctor's Specialty:</strong> ${esc(cancelledDoctor?.specialization)}</p>
+            <p><i>If this was a mistake, you can book a new appointment from the website.</i></p>
+        `,
         to: patient.email,
     });
 
