@@ -3,7 +3,7 @@ import { DateTime } from 'luxon'
 import { fileTypes } from '../constants/constants.js'
 import {
     idField, emailField, phoneField, nameField, strongPassword,
-    otpField, textField, pastDate
+    otpField, textField, pastDate,idParamField
 } from './common-validation-schema.js'
 
 const apiDateTime = Joi.string().pattern(/^\d{2}-\d{2}-\d{4} \d{2}:\d{2} (AM|PM)$/i)
@@ -61,7 +61,7 @@ export const confirmDoctorSchema = { body: Joi.object({
 
 // PUT /admin/Booking-Review/:appointmentId  
 export const bookingReviewSchema = {
-    params: Joi.object({ appointmentId: idField }),
+    params: Joi.object({ appointmentId: idParamField }),
     body: Joi.object({
         states: Joi.string().valid('confirmed', 'canceld').required(),
         message: Joi.string().trim().max(500).allow('').optional()
@@ -71,7 +71,7 @@ export const bookingReviewSchema = {
 // POST /MedicalHistory/create-medical-history/:appointment_id
 const listField = Joi.array().items(Joi.string().trim().max(200)).max(30)
 export const medicalHistorySchema = {
-    params: Joi.object({ appointment_id: idField }),
+    params: Joi.object({ appointment_id: idParamField }),
     body: Joi.object({
         notes: textField(5000).required(),
         diagnosis: textField(2000).required(),
@@ -82,7 +82,7 @@ export const medicalHistorySchema = {
 
 // PUT /MedicalHistory/update-medical-history/:MedicalHistoryid
 export const medicalHistoryUpdateSchema = {
-    params: Joi.object({ MedicalHistoryid: idField }),
+    params: Joi.object({ MedicalHistoryid: idParamField }),
     body: Joi.object({
         notes: textField(5000),
         diagnosis: textField(2000),
@@ -93,7 +93,7 @@ export const medicalHistoryUpdateSchema = {
 
 // POST /Rating/add-rating/:doctor_id
 export const ratingSchema = {
-    params: Joi.object({ doctor_id: idField }),
+    params: Joi.object({ doctor_id: idParamField }),
     body: Joi.object({
         rating: Joi.number().integer().min(1).max(5).required(),
         comment: textField(1000).allow('').optional()
@@ -102,15 +102,15 @@ export const ratingSchema = {
 
 // POST /AppointmentFiles/upload-files-to-appoiment (بعد multer)
 export const appointmentFileSchema = { body: Joi.object({
-    Appointmentid: idField,
+    Appointmentid: idParamField,
     fileType: Joi.string().valid(...Object.values(fileTypes)).default('other')
 }) }
 
 // الـ params والـ query
-export const appointmentIdParam = { params: Joi.object({ appointmentId: idField }) }
-export const doctorIdParam = { params: Joi.object({ doctorid: idField }) }
-export const ratingIdParam = { params: Joi.object({ ratingid: idField }) }
-export const medicalHistoryIdParam = { params: Joi.object({ MedicalHistory_id: idField }) }
+export const appointmentIdParam = { params: Joi.object({ appointmentId: idParamField }) }
+export const doctorIdParam = { params: Joi.object({ doctorid: idParamField }) }
+export const ratingIdParam = { params: Joi.object({ ratingid: idParamField }) }
+export const medicalHistoryIdParam = { params: Joi.object({ MedicalHistory_id: idParamField }) }
 
 export const dayQuerySchema = { query: Joi.object({
     dateTime: Joi.string().pattern(/^\d{4}-\d{2}-\d{2}$/).required()

@@ -1,6 +1,8 @@
 import Joi from 'joi'
 
-export const idField = Joi.number().integer().positive().required()
+export const idField = Joi.number().integer().positive().required().strict()
+
+export const idParamField = Joi.number().integer().positive().required()
 
 export const emailField = Joi.string().trim().lowercase().max(254)
     .email({ tlds: { allow: false } })
