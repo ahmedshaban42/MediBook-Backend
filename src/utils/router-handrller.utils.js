@@ -26,7 +26,7 @@ const authlimit=rateLimit({
     skip:(req)=>req.method==='OPTIONS',
     keyGenerator:(req)=>{
         const email=(req.body&&req.body.email)?String(req.body.email).toLowerCase().trim():''
-        return email?`${req.ip}|${email}`:req.ip
+        return email?`auth|${email}`:req.ip
     },
     message:{message:'too many attempts, try agen later'},
 })
