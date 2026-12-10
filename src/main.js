@@ -29,7 +29,7 @@ const corsOptions={
 const bootstrab=()=>{
     const app=express()
     app.set('trust proxy',1)
-    app.disable('x-powered by')
+    app.disable('x-powered-by')
     app.use(helmet())
     const port=process.env.PORT
 
