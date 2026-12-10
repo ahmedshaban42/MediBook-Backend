@@ -1,6 +1,8 @@
 import doctormodel from "../../../DB/models/doctors.model.js"
 import patientModel from "../../../DB/models/patient.model.js"
 import ratingModel from "../../../DB/models/ratings.model.js"
+import appointmentModel from "../../../DB/models/appointment.model.js"
+import {appointmentStatus}from '../../../constants/constants.js'
 import {col, fn,}from 'sequelize'
 
 
@@ -19,6 +21,15 @@ export const addRatind=async(req,res)=>{
     const israting=await ratingModel.findAll({where:{patient_id,doctor_id}})
     if(israting.length>0){
         return res.status(400).json({message:"You have already rated this doctor"})
+    }
+
+    const visits=await appointmentModel.findAll({
+        where:{patient_id,doctor_id,appointmentStatus:[appointmentStatus.COMPLETED,appointmentStatus.CONFIRMED]},
+        attributes:['id','appointmentStatus','dateTime']
+    })
+    const hasVisit=visits.some((visit)=>visit.appointmentStatus===appointmentStatus.COMPLETED || visit.dateTime < new Date())
+    if(!hasVisit){
+        return res.status(403).json({message:"you can only rate a doctor after a completed appointment"})
     }
 
     await ratingModel.create({patient_id,doctor_id,rating,comment})
