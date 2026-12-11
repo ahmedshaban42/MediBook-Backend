@@ -444,7 +444,7 @@ export const getAllAppointments=async(req,res)=>{
                     {
                         model:doctormodel,
                         as:'doctorData',
-                        attributes:['id','doctorName','email','phone','specialization','experienceYears']
+                        attributes:['id','doctorName','specialization','experienceYears']
                     }
                 ],
                 attributes:['id','notes','diagnosis','medications','requestedTests']
