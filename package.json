@@ -10,7 +10,8 @@
     "start:dev": "SET NODE_ENV=dev&&nodemon .",
     "start:prod": "SET NODE_ENV=prod&&nodemon .",
     "build": "npm i",
-    "start": "node ."
+    "start": "node .",
+    "dev": "node --watch ."
   },
   "keywords": [],
   "author": "",
@@ -36,5 +37,8 @@
     "qs": "^6.14.0",
     "sequelize": "^6.37.5",
     "uuid": "^11.0.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }
