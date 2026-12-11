@@ -50,6 +50,8 @@ export const createMedicalHistory =async(req,res)=>{
     
     const data={
         appointmentID:appointment.id,
+        visitDate:appointment.dateTime,
+        issuedAt:new Date(),
         patientName:patient.patientName,
         doctorName:doctor.doctorName,
         doctorspecialization:doctor.specialization,
@@ -279,12 +281,15 @@ export const downloadPrescription=async(req,res)=>{
     }
     const patient=await patientModel.findByPk(patient_id)
     const doctor=await doctormodel.findByPk(MH.doctor_id)
-    if(!patient||!doctor){
+    const appointment=await appointmentModel.findByPk(MH.appointment_id)
+    if(!patient||!doctor||!appointment){
         return res.status(404).json({message:'can not build the prescription'})
     }
 
     const data={
         appointmentID:MH.appointment_id,
+        visitDate:appointment.dateTime,
+        issuedAt:MH.createdAt,
         patientName:patient.patientName,
         doctorName:doctor.doctorName,
         doctorspecialization:doctor.specialization,
