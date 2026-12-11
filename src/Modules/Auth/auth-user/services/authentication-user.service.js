@@ -20,12 +20,6 @@ export const signUpService=async(req,res)=>{
 
     const hashpassword=hashSync(password,+process.env.SALT)
 
-
-
-
-
-
-
     const otp=Math.floor(100000+Math.random()*900000).toString()
     const hashOtp=hashSync(otp,+process.env.SALT)
     const otpExpires = new Date(Date.now() + 10 * 60 * 1000);
@@ -161,7 +155,7 @@ export const forgetpassword=async(req,res)=>{
         html:`<h1>${otp}</h1>`,
     })
 
-    res.status(201).json({message:'if this email exists, we sent a code'})
+    return res.status(201).json({message:'if this email exists, we sent a code'})
 
 }
 
