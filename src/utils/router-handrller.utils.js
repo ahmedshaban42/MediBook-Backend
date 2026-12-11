@@ -30,11 +30,13 @@ const authlimit=rateLimit({
     },
     message:{message:'too many attempts, try again later'},
 })
+
 const limit=rateLimit({
     windowMs:15*60*1000,
-    limit:10000,
+    limit:1000,
     standardHeaders:true,
     legacyHeaders:false,
+    skip:(req)=>req.method==='OPTIONS',
     message:{message:'too many attempts, try again later'},
 })
 const routerhandellar=(app)=>{
