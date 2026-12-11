@@ -157,7 +157,7 @@ export const getMedicalHistoryforPatientUsingId=async(req,res)=>{
             {
                 model:doctormodel,
                 as:'doctorData',
-                attributes:['id','doctorName','email','phone','specialization','DOB','gender'] 
+                attributes:['id','doctorName','specialization',] 
             },
             {
                 model:appointmentModel,
@@ -189,7 +189,7 @@ export const getAllMedicalHistoryforPatient=async(req,res)=>{
             {
                 model:doctormodel,
                 as:'doctorData',
-                attributes:['id','doctorName','email','phone','specialization','DOB','gender'] 
+                attributes:['id','doctorName','specialization'] 
             },
             {
                 model:appointmentModel,
