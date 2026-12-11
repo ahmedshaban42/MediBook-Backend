@@ -38,7 +38,12 @@ const bootstrab=()=>{
     app.use(helmet())
     const port=process.env.PORT
 
-    connection()
+
+    connection().catch((error) => {
+        console.error('Database connection failed, stopping:', error.message)
+        process.exit(1)
+    })
+    
     
     patientModel
     doctormodel

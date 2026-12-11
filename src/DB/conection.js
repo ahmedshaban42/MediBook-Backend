@@ -26,6 +26,7 @@ export const connection = async () => {
     console.log("doooooooone");
   } catch (error) {
     console.log("big errrror", error.message);
+    throw error
   }
 }
 
