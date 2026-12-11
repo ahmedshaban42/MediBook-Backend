@@ -26,7 +26,7 @@ const corsOptions={
             callback(null,true)
         }else{
             console.log(`Blocked CORS request from: ${origin}`);
-            callback(new Error('Not allowed by CORS'));
+            callback(null,false);
         }
     }
 }
