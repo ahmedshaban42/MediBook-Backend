@@ -109,6 +109,9 @@ export const completeAppointment=async(req,res)=>{
         return res.status(404).json({message:'can not find appointment'})
     }
 
+    if(new Date(appointmentData.dateTime).getTime() > Date.now()){
+        return res.status(409).json({message:'this appointment is in the future and cannot be completed yet'})
+    }
     await appointmentModel.update({appointmentStatus:'completed'},{where:{id:appointmentData.id}})
     res.status(200).json({message:'done'})
 }
