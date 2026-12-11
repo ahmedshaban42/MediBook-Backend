@@ -12,8 +12,14 @@ import MedicalHistoryModel from './DB/models/MedicalHistory.model.js'
 import ratingModel from './DB/models/ratings.model.js'
 import appointmentFileModel from './DB/models/appointmentFile.models.js'
 
+const whitList = (process.env.FRONTEND_ORIGIN || '')
+    .split(',')
+    .map((item) => item.trim())
+    .filter(Boolean)
 
-const whitList=[process.env.FRONTEND_ORIGIN]
+if (whitList.length === 0) {
+    console.error('FRONTEND_ORIGIN is not set: every browser request will be blocked by CORS')
+}
 const corsOptions={
     origin:function(origin,callback){
         if(!origin || whitList.includes(origin)){
@@ -24,7 +30,6 @@ const corsOptions={
         }
     }
 }
-
 
 const bootstrab=()=>{
     const app=express()
