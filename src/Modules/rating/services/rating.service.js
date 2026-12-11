@@ -63,8 +63,6 @@ export const addRatind=async(req,res)=>{
     return res.status(status).json({message})
 }
 
-
-
 export const getDoctorRating=async(req,res)=>{
     const {doctorid}=req.params
     const doctor=await doctormodel.findByPk(doctorid)
@@ -72,7 +70,7 @@ export const getDoctorRating=async(req,res)=>{
         return res.status(400).json({message:"doctor not found"})
     }
 
-    const rating=await ratingModel.findAll({where:{doctor_id:doctorid}})
+const rating=await ratingModel.findAll({where:{doctor_id:doctorid},attributes:['id','rating','comment','createdAt']})
     if(rating.length===0){
         return res.status(400).json({message:"This doctor has no ratings yet"})
     }
@@ -130,8 +128,6 @@ export const deleteRating=async(req,res)=>{
     }
     return res.status(200).json({message:'Rating deleted successfully.'})
 }
-
-
 
 
 export const getMyRatings=async(req,res)=>{
