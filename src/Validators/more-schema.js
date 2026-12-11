@@ -44,7 +44,7 @@ export const doctorProfileSchema = { body: Joi.object({
 
 // POST /admin/admin-create-doctor-account
 export const createDoctorSchema = { body: Joi.object({
-    doctorName: Joi.string().trim().pattern(/^[a-zA-Z\s]{2,100}$/).required(),
+    doctorName: nameField.required(),
     email: emailField.required(),
     password: strongPassword.required(),
     phone: phoneField.required(),
