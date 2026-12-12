@@ -5,7 +5,7 @@ const MedicalHistory=Router()
 import { errorHandler } from "../../Middleware/error-handeller.middleware.js";
 
 import { authenticationMiddleware,authorizationMiddleware } from "../../Middleware/authentication.middleware.js";
-import doctormodel from "../../DB/models/doctors.model.js";
+
 import {
     createMedicalHistory,getMedicalHistoryforDoctorUsingId,getAllMedicalHistoryforDoctor,
     getMedicalHistoryforPatientUsingId,getAllMedicalHistoryforPatient,getMedicalHistoryForAdmin,

@@ -1,6 +1,5 @@
 import doctormodel from '../../../DB/models/doctors.model.js'
 import { compareSync, hashSync } from "bcrypt"
-import { Sequelize } from 'sequelize'
 import blacklistmodel from '../../../DB/models/blacklist.model.js'
 import appointmentModel from '../../../DB/models/appointment.model.js'
 import { DateTime } from 'luxon'

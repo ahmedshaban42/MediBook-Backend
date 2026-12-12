@@ -1,4 +1,3 @@
-import { DATE } from "sequelize";
 import appointmentModel from "../../../DB/models/appointment.model.js";
 import doctormodel from "../../../DB/models/doctors.model.js";
 import MedicalHistoryModel from "../../../DB/models/MedicalHistory.model.js";
@@ -6,7 +5,7 @@ import patientModel from "../../../DB/models/patient.model.js";
 import { emitter } from "../../../Services/sent-email.service.js";
 import { generatePrescriptionHTML } from "../../../utils/htmlForSentprescription.utils.js";
 import { generatePDF } from "../../../utils/puppeteer.utiles.js";
-import { DateTime } from "luxon";
+
 
 
 

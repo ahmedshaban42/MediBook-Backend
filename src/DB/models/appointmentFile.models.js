@@ -1,4 +1,3 @@
-import { Sequelize } from "sequelize";
 import { DataTypes,Model } from "sequelize";
 import { sequelizeconfig } from "../conection.js";
 import { fileTypes } from "../../constants/constants.js";

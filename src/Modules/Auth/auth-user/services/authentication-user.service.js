@@ -1,6 +1,5 @@
 import { compareSync, hashSync } from "bcrypt"
 import patientModel from "../../../../DB/models/patient.model.js"
-import {Decryption,Encryption} from '../../../../utils/encryption.utils.js'
 import {emitter} from '../../../../Services/sent-email.service.js'
 import { generateToken } from "../../../../utils/token.utils.js"
 import {v4 as uuidv4}from 'uuid'

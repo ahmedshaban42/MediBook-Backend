@@ -1,6 +1,5 @@
 import { hashSync } from 'bcrypt'
 import doctormodel from '../../../DB/models/doctors.model.js'
-import { Encryption } from '../../../utils/encryption.utils.js'
 import { emitter } from '../../../Services/sent-email.service.js'
 import patientModel from '../../../DB/models/patient.model.js'
 import appointmentModel from '../../../DB/models/appointment.model.js'

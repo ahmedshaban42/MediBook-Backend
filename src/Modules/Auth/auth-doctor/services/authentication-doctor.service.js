@@ -1,7 +1,6 @@
 import doctormodel from '../../../../DB/models/doctors.model.js'
-import { compareSync, hashSync } from "bcrypt"
-import {generateToken,verifyToken}from '../../../../utils/token.utils.js'
-import blacklistmodel from '../../../../DB/models/blacklist.model.js'
+import { compareSync } from "bcrypt"
+import {generateToken}from '../../../../utils/token.utils.js'
 import {v4 as uuidv4}from 'uuid'
 import { signOutSession } from "../../../../Services/signout.service.js"
 

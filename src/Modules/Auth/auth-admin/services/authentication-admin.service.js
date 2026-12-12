@@ -1,6 +1,5 @@
-import blacklistmodel from "../../../../DB/models/blacklist.model.js";
 import adminModel from "../../../../DB/models/admin.model.js";
-import { generateToken,verifyToken } from "../../../../utils/token.utils.js";
+import { generateToken } from "../../../../utils/token.utils.js";
 import {v4 as uuidv4}from 'uuid'
 import { compareSync } from "bcrypt";
 import { signOutSession } from "../../../../Services/signout.service.js"
