@@ -114,7 +114,7 @@ export const getAallDoctors=async(req,res)=>{
         attributes: { exclude: ['password','isVerified','otpExpiresAt','confirmotp','role','updatedAt','createdAt','email','phone','DOB'] }
     })
     if (doctors.length === 0){
-        return res.status(404).json({message:'can not find doctors'})
+        return res.status(200).json({doctors})
     }
     res.status(200).json({ doctors });
 
@@ -234,7 +234,7 @@ export const AppointmentBooking=async(req,res)=>{
         to: patient.email,
     });
 
-    res.status(200).json({ 
+    return res.status(201).json({ 
         message:"done",
         localTime: formattedLocalTime + ` (${timezone})`,
         cairoTime: formattedCairoTime + ` (cairo time) `,

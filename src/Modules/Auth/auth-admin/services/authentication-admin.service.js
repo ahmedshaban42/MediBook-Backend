@@ -9,10 +9,10 @@ export const signInadmin=async(req,res)=>{
     const{email,password}=req.body
     const admin=await adminModel.findOne({where:{email}})
     if(!admin){
-        return res.status(400).json({message:'email or password not valid'})
+        return res.status(401).json({message:'email or password not valid'})
     }
     if(!compareSync(password,admin.password)){
-        return res.status(400).json({message:'email or password not valid'})
+        return res.status(401).json({message:'email or password not valid'})
     }
 
     const accesstoken=generateToken({

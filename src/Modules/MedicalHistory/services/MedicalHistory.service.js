@@ -239,7 +239,7 @@ export const getMedicalHistoryForAdmin =async(req,res)=>{
 )
 
     if(!MH || MH.length===0){
-        return res.status(404).json({message:'Medical History not found'})
+        return res.status(200).json({message:'Medical History data',data:[]})
     }
     res.status(200).json({message:'Medical history data',data:MH})
 }

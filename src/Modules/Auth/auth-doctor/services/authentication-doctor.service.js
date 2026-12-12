@@ -9,12 +9,12 @@ export const signInDoctor=async(req,res)=>{
     const {email,password}=req.body
     const doctor=await doctormodel.findOne({where:{email,isVerified:true}})
     if(!doctor){
-        return res.status(400).json({message:'email or password not valid'})
+        return res.status(401).json({message:'email or password not valid'})
     }
 
     const ispassword=compareSync(password,doctor.password)
     if(!ispassword){
-        return res.status(400).json({message:'email or password not valid'})
+        return res.status(401).json({message:'email or password not valid'})
     }
     const accesstoken=generateToken({
         data:{id:doctor.id,role:doctor.role},
