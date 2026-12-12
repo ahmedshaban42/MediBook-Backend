@@ -54,7 +54,7 @@ export const sendemailservice = async ({ to, subject, html, attachments }) => {
   try {
     const raw = buildRawMessage({ to, subject, html, attachments })
     const res = await gmail.users.messages.send({ userId: 'me', requestBody: { raw } })
-    console.log('email sent', res.data.id)
+    console.log('Gmail Send succeeded', res.data.id)
     return { ok: true, id: res.data.id }
   } catch (error) {
     const detail = error?.response?.data?.error?.message || error.message

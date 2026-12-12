@@ -77,7 +77,7 @@ const bootstrab=()=>{
     setInterval(cleanupBlacklist, 60 * 60 * 1000)
     
     app.listen(process.env.PORT,()=>{
-        console.log(`server work in port ${port} successfuly` )
+        console.info(`Server listening on port ${port}`)
     })
 }
 export default bootstrab

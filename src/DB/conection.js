@@ -23,9 +23,9 @@ export const connection = async () => {
   try {
     await sequelizeconfig.authenticate();
     await sequelizeconfig.sync();
-    console.log("doooooooone");
+    console.info('Database connection and sync succeeded')
   } catch (error) {
-    console.log("big errrror", error.message);
+    console.error('Database connection or sync failed')
     throw error
   }
 }
