@@ -18,6 +18,7 @@ blacklistmodel.init({
         timestamps:true,
         modelName:'tbl_blacklist',
         freezeTableName:true,
+        indexes:[{ name:'idx_blacklist_tokenid', fields:['tokenid'] }]
     })
 
     export default blacklistmodel

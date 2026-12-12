@@ -11,6 +11,9 @@ import appointmentModel from './DB/models/appointment.model.js'
 import MedicalHistoryModel from './DB/models/MedicalHistory.model.js'
 import ratingModel from './DB/models/ratings.model.js'
 import appointmentFileModel from './DB/models/appointmentFile.models.js'
+import blacklistmodel from './DB/models/blacklist.model.js'
+import { Op } from 'sequelize'
+
 
 const whitList = (process.env.FRONTEND_ORIGIN || '')
     .split(',')
@@ -60,6 +63,19 @@ const bootstrab=()=>{
 
 
 
+    const cleanupBlacklist = async () => {
+        try {
+            const removed = await blacklistmodel.destroy({
+                where: { expirydata: { [Op.lt]: String(Math.floor(Date.now() / 1000)) } }
+            })
+            if (removed) console.log(`blacklist cleanup: removed ${removed} expired token(s)`)
+        } catch (error) {
+            console.error('blacklist cleanup failed:', error.message)
+        }
+    }
+    cleanupBlacklist()
+    setInterval(cleanupBlacklist, 60 * 60 * 1000)
+    
     app.listen(process.env.PORT,()=>{
         console.log(`server work in port ${port} successfuly` )
     })
