@@ -59,7 +59,7 @@ export const sendemailservice = async ({ to, subject, html, attachments }) => {
   } catch (error) {
     const detail = error?.response?.data?.error?.message || error.message
     console.log('error in send email', detail)
-    return new Error('gmail api: ' + detail)
+    throw new Error('Gmail send failed')
   }
 }
 
