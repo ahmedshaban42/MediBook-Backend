@@ -9,7 +9,7 @@ import { authenticationMiddleware,authorizationMiddleware } from "../../Middlewa
 import {
     createMedicalHistory,getMedicalHistoryforDoctorUsingId,getAllMedicalHistoryforDoctor,
     getMedicalHistoryforPatientUsingId,getAllMedicalHistoryforPatient,getMedicalHistoryForAdmin,
-    updateMedicalHistory,downloadPrescription
+    updateMedicalHistory,downloadPrescription,deleteMedicalHistory 
 }from './services/MedicalHistory.service.js'
 import { checkConfirmedAppointment } from "../../Middleware/checkConfirmedAppointment.middleware.js";
 import { validationMW } from "../../Middleware/validation.middleware.js";
@@ -67,4 +67,12 @@ MedicalHistory.put('/update-medical-history/:MedicalHistoryid',
     errorHandler(validationMW(medicalHistoryUpdateSchema)),
     errorHandler(updateMedicalHistory)
 )
+
+MedicalHistory.delete('/delete-medical-history/:MedicalHistory_id',
+    errorHandler(authenticationMiddleware()),
+    errorHandler(authorizationMiddleware(['admin'])),
+    errorHandler(validationMW(medicalHistoryIdParam)),
+    errorHandler(deleteMedicalHistory)
+)
+
 export default MedicalHistory

@@ -2,6 +2,7 @@ import appointmentModel from "../../../DB/models/appointment.model.js";
 import doctormodel from "../../../DB/models/doctors.model.js";
 import MedicalHistoryModel from "../../../DB/models/MedicalHistory.model.js";
 import patientModel from "../../../DB/models/patient.model.js";
+import adminModel from "../../../DB/models/admin.model.js";
 import { emitter } from "../../../Services/sent-email.service.js";
 import { generatePrescriptionHTML } from "../../../utils/htmlForSentprescription.utils.js";
 import { generatePDF } from "../../../utils/puppeteer.utiles.js";
@@ -269,6 +270,38 @@ export const updateMedicalHistory=async(req,res)=>{
     await MH.save()
     return res.status(200).json({ message: 'Medical history updated successfully', data: MH })
 }
+
+
+export const deleteMedicalHistory=async(req,res)=>{
+    const {id:adminId}=req.loggedinuser
+    const {MedicalHistory_id}=req.params
+
+    const admin=await adminModel.findByPk(adminId)
+    if(!admin){
+        return res.status(400).json({message:'can not find admin'})
+    }
+
+    const MH=await MedicalHistoryModel.findByPk(MedicalHistory_id)
+    if(!MH){
+        return res.status(404).json({message:'medical history not found'})
+    }
+
+    MH.deletedBy=admin.id
+    await MH.save()
+    await MH.destroy()
+
+    console.info('Medical history deleted',{
+        adminId:admin.id,
+        MedicalHistory_id:MH.id,
+        patient_id:MH.patient_id,
+        doctor_id:MH.doctor_id,
+        appointment_id:MH.appointment_id
+    })
+
+    return res.status(200).json({message:'medical history deleted',id:MH.id})
+}
+
+
 
 export const downloadPrescription=async(req,res)=>{
     const {id:patient_id}=req.loggedinuser

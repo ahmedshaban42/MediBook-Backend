@@ -29,12 +29,17 @@ MedicalHistoryModel.init(
             allowNull:true,
             
         },
+        deletedBy:{
+            type:DataTypes.INTEGER,
+            allowNull:true
+        },
     },
     {
         sequelize:sequelizeconfig,
         tableName:"tbl_MedicalHistory",
         timestamps:true,
-        freezeTableName:true
+        freezeTableName:true,
+        paranoid:true
     }
 )
 export default MedicalHistoryModel
