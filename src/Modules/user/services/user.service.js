@@ -102,7 +102,7 @@ export const updatepassword=async(req,res)=>{
     await patient.save()
 
     await blacklistmodel.create(req.userToken)
-    return res.status(200).json({message:'updateed password successfully '})
+    return res.status(200).json({message:'Password updated successfully'})
 
 
 }
@@ -141,7 +141,7 @@ export const AppointmentBooking=async(req,res)=>{
     }
 
     if (appointmentTime < DateTime.now()) {
-        return res.status(400).json({ message: "Reservations allowed during the year 20299" });
+        return res.status(400).json({ message: "Please choose a future date and time" });
     }
 
     const hour = appointmentTime.setZone("Africa/Cairo").hour;
@@ -424,7 +424,7 @@ export const getAllAppointments=async(req,res)=>{
     const {id}=req.loggedinuser
     const patient=await patientModel.findByPk(id)
     if(!patient){
-        return res.status(400).json({message:"patiant not found"})
+        return res.status(400).json({message:"Patient not found."})
     }
 
     const data=await appointmentModel.findAll({

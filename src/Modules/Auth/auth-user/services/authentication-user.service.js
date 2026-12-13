@@ -42,7 +42,7 @@ export const signUpService=async(req,res)=>{
     })
     await user.save()
 
-    res.status(201).json({message:'signUp susseccfuly'})
+    return res.status(201).json({message:'Account created successfully'})
 
 }
 
@@ -104,7 +104,7 @@ export const resendOtp=async(req,res)=>{
         subject:'confirm your email',
         html:`<h1>${otp}</h1>`,
     })
-    res.status(201).json({message:'otp send susseccfuly'})
+    return res.status(201).json({message:'Verification code requested'})
 }
 
 
@@ -131,7 +131,7 @@ export const signInUser=async(req,res)=>{
         sk:process.env.JWT_REFRESH_TOKEN_SECRETKEY_LOGIN,
         Options:{expiresIn:process.env.JWT_REFRESH_TOKEN_EXP_LOGIN,jwtid:uuidv4()}
     })
-    res.status(200).json({message:'login susseccfully',accesstoken,refreshtoken})
+    return res.status(200).json({message:'Signed in successfully',accesstoken,refreshtoken})
 
 
 }

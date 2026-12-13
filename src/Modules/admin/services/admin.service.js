@@ -84,7 +84,7 @@ export const createDoctorAccount=async(req,res)=>{
     })
 
     await newdoctor.save()
-    res.status(201).json({message:'signUp susseccfuly'})
+    return res.status(201).json({message:'Doctor account created successfully'})
 
 
 }
@@ -127,7 +127,7 @@ export const BookingReview=async(req,res)=>{
             <h1>Appointment Details</h1>
             <p><strong>Appointment ID:</strong> ${appointmentData.id}</p>
             <p><strong>Status:</strong> ${appointmentData.appointmentStatus}</p>
-            <p><strong>Date & Time:</strong> ${formatCairoDateTime(appointmentData.dateTime)} (Cairo Time)</p
+            <p><strong>Date & Time:</strong> ${formatCairoDateTime(appointmentData.dateTime)} (Cairo Time)</p>
             <p><strong>Patient:</strong> ${esc(patient.patientName)}</p>
             <p><strong>Doctor:</strong> ${esc(doctor.doctorName)}</p>
             <p><strong>Doctor's Specialty:</strong> ${esc(doctor.specialization)}</p>

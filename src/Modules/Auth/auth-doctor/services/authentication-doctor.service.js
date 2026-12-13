@@ -27,7 +27,7 @@ export const signInDoctor=async(req,res)=>{
         sk:process.env.JWT_REFRESH_TOKEN_SECRETKEY_LOGIN,
         Options:{expiresIn:process.env.JWT_REFRESH_TOKEN_EXP_LOGIN,jwtid:uuidv4()}
     })
-    res.status(200).json({message:'login susseccfully',accesstoken,refreshtoken})
+    return res.status(200).json({message:'Signed in successfully',accesstoken,refreshtoken})
 
 
 }

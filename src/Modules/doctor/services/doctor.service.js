@@ -56,7 +56,7 @@ export const updatepassword=async(req,res)=>{
     await doctor.save()
 
     await blacklistmodel.create(req.userToken)
-    return res.status(200).json({message:'updateed password successfully '})
+    return res.status(200).json({message:'Password updated successfully'})
 
 
 }
@@ -68,7 +68,7 @@ export const updateprofiledata=async(req,res)=>{
     
     const doctor=await doctormodel.findByPk(id)
     if(!doctor){
-        return res.status(404).json({message:'can not find patient'})
+        return res.status(404).json({message:'Doctor not found'})
     }
 
     if(doctorName){
@@ -87,7 +87,7 @@ export const updateprofiledata=async(req,res)=>{
         doctor.experienceYears=experienceYears
     }
     await doctor.save()
-    res.status(200).json({message:'profile updated successfully; if you changed your email, confirm it by the code we sent'})
+    return res.status(200).json({message:'Profile updated successfully'})
 
 }
 
@@ -112,7 +112,7 @@ export const completeAppointment=async(req,res)=>{
         return res.status(409).json({message:'this appointment is in the future and cannot be completed yet'})
     }
     await appointmentModel.update({appointmentStatus:'completed'},{where:{id:appointmentData.id}})
-    res.status(200).json({message:'done'})
+    return res.status(200).json({message:'done'})
 }
 
 
@@ -134,7 +134,7 @@ export const getAllAppointmentInday=async(req,res)=>{
 
     const doctor=await doctormodel.findByPk(doctorId)
     if(!doctor){
-        return res.status(404).json({message:'can not find patient'})
+        return res.status(404).json({message:'Doctor not found'})
     }  
     
     const allAppointments = await appointmentModel.findAll({
@@ -160,5 +160,5 @@ export const getAllAppointmentInday=async(req,res)=>{
             order: [["dateTime", "ASC"]],
         });
 
-    res.status(200).json({message:'Appointment is',allAppointments})
+    return res.status(200).json({message:'Appointment is',allAppointments})
 }
