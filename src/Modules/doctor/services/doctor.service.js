@@ -26,6 +26,7 @@ export const getDoctorProfile=async(req,res)=>{
 
 export const getAllDoctors=async(req,res)=>{
     const doctor=await doctormodel.findAll({
+        where: { isActive: true },
         attributes:['id','doctorName','specialization','experienceYears','averageRating','profileImage']
     })
     if(!doctor){

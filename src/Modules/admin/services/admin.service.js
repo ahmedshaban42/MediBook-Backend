@@ -49,6 +49,26 @@ export const getAdminProfile=async(req,res)=>{
 
 
 
+export const listAdminDoctors = async (req, res) => {
+    const doctors = await doctormodel.findAll({
+        attributes: ['id', 'doctorName', 'email', 'specialization', 'experienceYears', 'averageRating', 'profileImage', 'isActive'],
+        order: [['doctorName', 'ASC'], ['id', 'ASC']]
+    })
+    return res.status(200).json({ doctors })
+}
+
+export const setDoctorStatus = async (req, res) => {
+    const { doctorId } = req.params
+    const { isActive } = req.body
+    const doctor = await doctormodel.findByPk(doctorId)
+    if (!doctor) {
+        return res.status(404).json({ message: 'Doctor not found' })
+    }
+    await doctor.update({ isActive })
+    console.info('Doctor status set', { adminId: req.loggedinuser.id, doctorId: doctor.id, isActive })
+    return res.status(200).json({ doctor: { id: doctor.id, isActive: doctor.isActive } })
+}
+
 export const createDoctorAccount=async(req,res)=>{
     const{doctorName,email,password,phone,specialization,experienceYears,DOB,gender}=req.body
 

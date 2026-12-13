@@ -111,7 +111,8 @@ export const updatepassword=async(req,res)=>{
 export const getAallDoctors=async(req,res)=>{
 
     const doctors=await doctormodel.findAll({
-        attributes: { exclude: ['password','isVerified','otpExpiresAt','confirmotp','role','updatedAt','createdAt','email','phone','DOB'] }
+        where: { isActive: true },
+        attributes: { exclude: ['password','isActive','isVerified','otpExpiresAt','confirmotp','role','updatedAt','createdAt','email','phone','DOB'] }
     })
     if (doctors.length === 0){
         return res.status(200).json({doctors})
@@ -133,6 +134,9 @@ export const AppointmentBooking=async(req,res)=>{
     const doctor=await doctormodel.findByPk(doctor_id)
     if(!doctor){
         return res.status(400).json({message:'can not find doctor'})
+    }
+    if (!doctor.isActive) {
+        return res.status(409).json({ message: 'This doctor is no longer available for booking.' })
     }
 
     const appointmentTime = DateTime.fromFormat(dateTime, "dd-MM-yyyy hh:mm a", { zone: timezone });
@@ -263,6 +267,9 @@ export const ModifyBookingDate=async(req,res)=>{
     const doctor=await doctormodel.findByPk(appointment.doctor_id)
     if(!doctor){
         return res.status(400).json({message:'can not find doctor'})
+    }
+    if (!doctor.isActive) {
+        return res.status(409).json({ message: 'This doctor is no longer available for booking.' })
     }
 
     const appointmentTime = DateTime.fromFormat(newDateTime, "dd-MM-yyyy hh:mm a", { zone: timezone });

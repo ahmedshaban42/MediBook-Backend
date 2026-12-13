@@ -42,6 +42,10 @@ export const authenticationMiddleware=()=>{
             return res.status(401).json({message:'account not found, please login again'})
         }
 
+        if (decodeddata.role === 'doctor' && !user.isActive) {
+            return res.status(403).json({ message: 'Doctor account is inactive. Contact the clinic administrator.' })
+        }
+
         req.loggedinuser=user
         req.userToken={tokenid:decodeddata.jti,expirydata:decodeddata.exp}
         next()

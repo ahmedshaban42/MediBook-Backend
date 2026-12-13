@@ -59,6 +59,11 @@ export const confirmDoctorSchema = { body: Joi.object({
     email: emailField.required(), otp: otpField.required()
 }) }
 
+export const doctorStatusSchema = {
+    params: Joi.object({ doctorId: idParamField }),
+    body: Joi.object({ isActive: Joi.boolean().strict().required() })
+}
+
 // PUT /admin/Booking-Review/:appointmentId  
 export const bookingReviewSchema = {
     params: Joi.object({ appointmentId: idParamField }),

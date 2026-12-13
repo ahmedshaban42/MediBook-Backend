@@ -16,6 +16,9 @@ export const signInDoctor=async(req,res)=>{
     if(!ispassword){
         return res.status(401).json({message:'email or password not valid'})
     }
+    if (!doctor.isActive) {
+        return res.status(403).json({ message: 'Doctor account is inactive. Contact the clinic administrator.' })
+    }
     const accesstoken=generateToken({
         data:{id:doctor.id,role:doctor.role},
         sk:process.env.JWT_ACCESS_TOKEN_SECRETKEY_LOGIN,

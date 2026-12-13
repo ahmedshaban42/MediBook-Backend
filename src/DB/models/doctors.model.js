@@ -66,6 +66,11 @@ doctormodel.init({
         type:DataTypes.STRING,
         defaultValue:false
     },
+    isActive:{
+        type:DataTypes.BOOLEAN,
+        allowNull:false,
+        defaultValue:true
+    },
     role: {
         type: DataTypes.STRING,
         allowNull: false,

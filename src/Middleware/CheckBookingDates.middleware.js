@@ -1,10 +1,15 @@
 import appointmentModel from "../DB/models/appointment.model.js"
+import doctormodel from "../DB/models/doctors.model.js"
 import { Op } from "sequelize";
 import { DateTime } from "luxon";
 
 export const CheckBookingDates=()=>{
     return async (req,res,next)=>{
         const {dateTime,doctor_id,timezone}=req.body
+        const doctor = await doctormodel.findByPk(doctor_id, { attributes: ['isActive'] })
+        if (doctor && !doctor.isActive) {
+            return res.status(409).json({ message: 'This doctor is no longer available for booking.' })
+        }
 
         const appointmentTime = DateTime.fromFormat(dateTime, "dd-MM-yyyy hh:mm a", { zone: timezone });
         if (!appointmentTime.isValid) {
