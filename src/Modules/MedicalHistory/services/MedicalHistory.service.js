@@ -132,7 +132,7 @@ export const getAllMedicalHistoryforDoctor=async(req,res)=>{
                     attributes:['id','dateTime']
                 }
             ],
-            attributes:['id','notes','diagnosis','medications','requestedTests']
+            attributes:['id','notes','diagnosis','medications','requestedTests','createdAt']
         }
     )
     if(!MH){
