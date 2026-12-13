@@ -177,9 +177,10 @@ export const AppointmentBooking=async(req,res)=>{
         }
     })
     if (sameDayBooking) {
-        return res.status(400).json({ message: 'you already have a booking with this doctor on this day' })
+        return res.status(400).json({
+            message: `you already have an appointment with Dr. ${doctor.doctorName} at ${formatCairoDateTime(sameDayBooking.dateTime)} (Cairo time)`
+        })
     }
-
     const clashSlot = await appointmentModel.findOne({
         where: {
             patient_id: id,
@@ -188,10 +189,16 @@ export const AppointmentBooking=async(req,res)=>{
                 [Op.gt]: new Date(appointmentTime.toJSDate().getTime() - 30 * 60000),
                 [Op.lt]: new Date(appointmentTime.toJSDate().getTime() + 30 * 60000)
             }
-        }
+        },
+        include: [
+            { model: doctormodel, as: 'doctorData', attributes: ['id', 'doctorName'] }
+        ]
     })
     if (clashSlot) {
-        return res.status(400).json({ message: 'you already have a booking at this time with another doctor' })
+        const clashDoctorName = clashSlot.doctorData && clashSlot.doctorData.doctorName
+        return res.status(400).json({
+            message: `you already have an appointment with ${clashDoctorName ? 'Dr. ' + clashDoctorName : 'another doctor'} at ${formatCairoDateTime(clashSlot.dateTime)} (Cairo time)`
+        })
     }
     let zoomData=null
     if(appointmenttype===AppointmentType.VIDEO){
@@ -251,12 +258,12 @@ export const AppointmentBooking=async(req,res)=>{
 export const ModifyBookingDate=async(req,res)=>{
     const {id}=req.loggedinuser
     const {appointmentid,newDateTime,timezone}=req.body
-    
+
     const patient=await patientModel.findByPk(id)
     if(!patient){
         return res.status(400).json({message:'can not find patient'})
     }
-    
+
     const appointment = await appointmentModel.findOne({
         where: { id: appointmentid, patient_id: id },
     });
@@ -292,15 +299,11 @@ export const ModifyBookingDate=async(req,res)=>{
     if (minute !== 0 && minute !== 30) {
         return res.status(400).json({ message: "appointments start every 30 minutes, please pick :00 or :30" });
     }
-    
 
     const cairoTime = appointmentTime.setZone("Africa/Cairo").toISO();
 
-
     const formattedLocalTime = formatDateTimeIn(appointmentTime.toJSDate(), timezone);
     const formattedCairoTime = formatCairoDateTime(appointmentTime.toJSDate());
-
-
 
     const cairoSlot = appointmentTime.setZone("Africa/Cairo")
     const sameDayBooking=await appointmentModel.findOne({
@@ -314,9 +317,10 @@ export const ModifyBookingDate=async(req,res)=>{
         }
     })
     if(sameDayBooking){
-        return res.status(400).json({ message: 'you already have a booking with this doctor on this day' })
+        return res.status(400).json({
+            message: `you already have an appointment with Dr. ${doctor.doctorName} at ${formatCairoDateTime(sameDayBooking.dateTime)} (Cairo time)`
+        })
     }
-
     const clashSlot=await appointmentModel.findOne({
         where:{
             id: { [Op.ne]: appointment.id },
@@ -326,10 +330,16 @@ export const ModifyBookingDate=async(req,res)=>{
                 [Op.gt]: new Date(appointmentTime.toJSDate().getTime() - 30 * 60000),
                 [Op.lt]: new Date(appointmentTime.toJSDate().getTime() + 30 * 60000)
             }
-        }
+        },
+        include: [
+            { model: doctormodel, as: 'doctorData', attributes: ['id', 'doctorName'] }
+        ]
     })
     if (clashSlot) {
-        return res.status(400).json({ message: 'you already have a booking at this time with another doctor' })
+        const clashDoctorName = clashSlot.doctorData && clashSlot.doctorData.doctorName
+        return res.status(400).json({
+            message: `you already have an appointment with ${clashDoctorName ? 'Dr. ' + clashDoctorName : 'another doctor'} at ${formatCairoDateTime(clashSlot.dateTime)} (Cairo time)`
+        })
     }
     const from = new Date(appointmentTime.toJSDate().getTime() - 30 * 60000)
     const to = new Date(appointmentTime.toJSDate().getTime() + 30 * 60000)
