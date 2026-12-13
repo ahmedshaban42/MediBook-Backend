@@ -178,6 +178,61 @@ export const BookingReview=async(req,res)=>{
 }
 
 
+export const reopenAppointment=async(req,res)=>{
+    const {id:adminId}=req.loggedinuser
+    const {appointmentId}=req.params
+
+    const admin=await adminModel.findByPk(adminId)
+    if(!admin){
+        return res.status(400).json({message:"can not find admin"})
+    }
+
+    const appointmentData=await appointmentModel.findByPk(appointmentId)
+    if(!appointmentData){
+        return res.status(404).json({message:"can not find appointment"})
+    }
+
+    if(appointmentData.appointmentStatus!=='completed'){
+        return res.status(409).json({message:'only a completed appointment can be reopened'})
+    }
+
+    const patient=await patientModel.findByPk(appointmentData.patient_id)
+    const doctor=await doctormodel.findByPk(appointmentData.doctor_id)
+
+    const previousStatus=appointmentData.appointmentStatus
+    appointmentData.appointmentStatus='confirmed'
+    appointmentData.admin_id=admin.id
+    await appointmentData.save()
+
+    console.info('Appointment reopened',{
+        adminId:admin.id,
+        appointmentId:appointmentData.id,
+        from:previousStatus,
+        to:appointmentData.appointmentStatus
+    })
+
+    if(patient&&patient.email){
+        emitter.emit('sendEmail',{
+            subject:'Your appointment has been reopened',
+            html:`
+            <h1>Your appointment has been reopened</h1>
+            <p><strong>Appointment ID:</strong> ${appointmentData.id}</p>
+            <p><strong>Status:</strong> ${appointmentData.appointmentStatus}</p>
+            <p><strong>Date & Time:</strong> ${formatCairoDateTime(appointmentData.dateTime)} (Cairo Time)</p>
+            <p><strong>Patient:</strong> ${esc(patient.patientName)}</p>
+            <p><strong>Doctor:</strong> ${esc(doctor&&doctor.doctorName)}</p>
+            <p><strong>Doctor's Specialty:</strong> ${esc(doctor&&doctor.specialization)}</p>
+            <p><i>If this is not right, please contact the clinic.</i></p>
+            `,
+            to:patient.email
+        })
+    }
+
+    return res.status(200).json({
+        message:'done',
+        appointment:{id:appointmentData.id,appointmentStatus:appointmentData.appointmentStatus}
+    })
+}
 
 export const findAppointmentDoctor=async(req,res)=>{
     const {email:doctorEmail}=req.query

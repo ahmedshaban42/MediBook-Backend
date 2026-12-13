@@ -4,7 +4,7 @@ import {
     confirmEmail,createDoctorAccount,BookingReview,findAppointmentDoctor,
     findAppointmentpatient,getAllAppointmentInday,uploadCoverPictureCloud,
     SearchForADoctorOrPatient,deleteCoverPictureCloud,uploadProfilePictureCloud,
-    deleteProfilePictureCloud,getAdminProfile,listAdminDoctors,setDoctorStatus
+    deleteProfilePictureCloud,getAdminProfile,listAdminDoctors,setDoctorStatus,reopenAppointment 
 }from './services/admin.service.js'
 
 import { errorHandler } from "../../Middleware/error-handeller.middleware.js";
@@ -14,7 +14,7 @@ import { allowExtentionns } from "../../constants/constants.js";
 import {validationMW}from '../../Middleware/validation.middleware.js'
 import {
     createDoctorSchema,bookingReviewSchema,confirmDoctorSchema,
-    dayQuerySchema,emailQuerySchema,searchQuerySchema,doctorStatusSchema
+    dayQuerySchema,emailQuerySchema,searchQuerySchema,doctorStatusSchema,appointmentIdParam
 }from '../../Validators/more-schema.js'
 
 
@@ -51,6 +51,12 @@ admin.put('/Booking-Review/:appointmentId',
     errorHandler(BookingReview)
 )    
 
+admin.patch('/reopen-appointment/:appointmentId',
+    errorHandler(authenticationMiddleware()),
+    errorHandler(authorizationMiddleware(['admin'])),
+    errorHandler(validationMW(appointmentIdParam)),
+    errorHandler(reopenAppointment)
+)
 
 admin.get('/findAppointmentDoctor',
     errorHandler(authenticationMiddleware()),
