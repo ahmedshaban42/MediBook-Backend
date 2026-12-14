@@ -15,7 +15,7 @@ doctormodel.init({
         allowNull:false,
         validate: {
             notEmpty: true,
-            is: /^[a-zA-Z\s]+$/i, 
+            is: /^[\p{L}\p{M}.\-\s]{2,100}$/u,
         },
     },
     email:{
