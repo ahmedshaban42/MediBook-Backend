@@ -44,6 +44,9 @@ A clinic runs several doctors across specialties under one name. MediBook gives 
 | --- | --- |
 | ![Booking](booking.png) | ![Admin](admin.png) |
 
+A doctor's page: rating, verified patient reviews and the booking panel.
+
+![Doctor profile](doctor-profile.png)
 The interface is fully bilingual; the language switch flips the whole layout:
 
 ![Arabic](arabic.png)
