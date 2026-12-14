@@ -4,7 +4,7 @@ A clinic appointment platform: patients book, staff confirm, doctors write the r
 
 **Live demo:** https://medibook-frontend-eight.vercel.app/ · **Frontend repo:** https://github.com/ahmedshaban42/medibook-frontend
 
-![MediBook home](docs/01-home.png)
+![MediBook home](home.png)
 
 ## What it does
 
@@ -16,7 +16,7 @@ A clinic runs several doctors across specialties under one name. MediBook gives 
 
 **Admins** run the clinic: create doctor accounts (the doctor confirms the email), deactivate a doctor who is away, confirm or cancel booking requests, reopen a visit that was closed by mistake, and remove a record that was written in error.
 
-![Find a doctor](docs/02-doctors.png)
+![Find a doctor](doctors.png)
 
 ## The rules the app enforces
 
@@ -42,11 +42,11 @@ A clinic runs several doctors across specialties under one name. MediBook gives 
 
 | Booking | Admin desk |
 | --- | --- |
-| ![Booking](docs/04-booking.png) | ![Admin](docs/05-admin.png) |
+| ![Booking](booking.png) | ![Admin](admin.png) |
 
 The interface is fully bilingual; the language switch flips the whole layout:
 
-![Arabic](docs/06-arabic.png)
+![Arabic](arabic.png)
 
 ## Running it locally
 
