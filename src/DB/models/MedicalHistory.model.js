@@ -33,6 +33,11 @@ MedicalHistoryModel.init(
             type:DataTypes.INTEGER,
             allowNull:true
         },
+        appointment_id: {
+            type: DataTypes.INTEGER,
+            allowNull: false,
+            unique: true,
+        }
     },
     {
         sequelize:sequelizeconfig,
