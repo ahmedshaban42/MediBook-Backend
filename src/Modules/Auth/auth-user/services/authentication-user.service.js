@@ -5,7 +5,7 @@ import { generateToken } from "../../../../utils/token.utils.js"
 import {v4 as uuidv4}from 'uuid'
 import { Sequelize, where } from "sequelize"
 import { signOutSession } from "../../../../Services/signout.service.js"
-
+import crypto from "crypto"
 
 
 
@@ -140,10 +140,12 @@ export const signInUser=async(req,res)=>{
 export const forgetpassword=async(req,res)=>{
     const {email}=req.body
     const user =await patientModel.findOne({where:{email:email}})
-    if(!user){
-        res.status(201).json({message:'if this email exists, we sent a code'})
+    if (!user) {
+    return res.status(201).json({
+            message: 'if this email exists, we sent a code'
+        })
     }
-    const otp=Math.floor(100000+Math.random()*900000).toString()
+    const otp = crypto.randomInt(100000, 1000000).toString()
     const otpExpires = new Date(Date.now() + 10 * 60 * 1000);
     const hashOtp=hashSync(otp,+process.env.SALT)
 
