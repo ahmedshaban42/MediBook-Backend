@@ -133,7 +133,18 @@ export const BookingReview=async(req,res)=>{
     if(!doctor){
         return res.status(400).json({message:"can not find doctor"})
     }
-
+    const allowedTransitions = {
+        pending: ['confirmed', 'canceld'],
+        confirmed: ['completed', 'canceld'],
+        completed: ['confirmed'],
+    }
+    const currentStatus = appointmentData.appointmentStatus
+    const allowedNext = allowedTransitions[currentStatus] || []
+    if (!allowedNext.includes(states)) {
+        return res.status(400).json({
+            message: `cannot change appointment from ${currentStatus} to ${states}`
+        })
+    }
     appointmentData.appointmentStatus = states;
     appointmentData.admin_id = admin.id;
     await appointmentData.save();
