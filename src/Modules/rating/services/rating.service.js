@@ -51,7 +51,12 @@ export const addRatind=async(req,res)=>{
             attributes:['id','appointmentStatus','dateTime'],
             transaction
         })
-        const hasVisit=visits.some((visit)=>visit.appointmentStatus===appointmentStatus.COMPLETED || visit.dateTime < new Date())
+        
+    const hasVisit = visits.some(
+        (visit) =>
+            visit.appointmentStatus === appointmentStatus.COMPLETED ||
+            (visit.appointmentStatus === appointmentStatus.CONFIRMED && visit.dateTime < new Date())
+    )
         if(!hasVisit){
             return [403,'you can only rate a doctor after a completed appointment']
         }
